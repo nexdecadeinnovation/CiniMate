@@ -1,0 +1,3709 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>CiniMate | The Ultimate Experience</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css?family=Outfit:wght@300;400;500;700;800;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+    <!-- OFFLINE OVERLAY -->
+    <div id="offline-overlay">
+        <div class="offline-card">
+            <div class="char">
+                <div class="bubble">
+                    <img src="https://api.dicebear.com/7.x/croodles/svg?seed=Offline&backgroundColor=F0E68C"
+                        alt="offline">
+                </div>
+                <div class="sign">No Internet</div>
+            </div>
+            <div class="offline-text">
+                <h2>You're Offline</h2>
+                <p>Check your internet connection to resume live data and trailers.</p>
+                <div class="offline-indicator">Retry will auto-refresh when back online</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST -->
+    <div class="toast" id="toast">
+        <i data-lucide="check-circle" size="20"></i> <span id="toast-msg">Action Completed</span>
+    </div>
+
+    <!-- LOADER -->
+    <div class="loader" id="loader">
+        <div class="spinner"></div>
+    </div>
+
+    <!-- APP WRAPPER -->
+    <div id="app">
+
+        <!-- === HOME SCREEN === -->
+        <section id="home" class="screen active">
+            <!-- Hero Slider -->
+            <div class="hero">
+                <div id="hero-slider-container"></div>
+                <div class="hero-overlay"></div>
+                <div class="hero-content">
+                    <div class="hero-tag" id="h-tag">Trending #1</div>
+                    <h1 class="hero-title" id="h-title">Loading...</h1>
+                    <div class="hero-meta" id="h-meta"></div>
+                    <div class="hero-actions">
+                        <button class="btn-oval btn-blur" onclick="playTrailer()">
+                            <i data-lucide="youtube" size="20"></i> Watch Trailer
+                        </button>
+                        <button class="btn-oval btn-blur" onclick="infoHero()">
+                            <i data-lucide="info" size="20"></i> Details
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+
+
+
+
+            <!-- Upcoming Hype (Enhanced Layout) -->
+            <div class="section-header">
+                <span class="section-title"><i data-lucide="calendar"></i> Upcoming Hype</span>
+                <span class="category-badge">Global Buzz</span>
+            </div>
+            <div class="scroll-row" id="row-upcoming"></div>
+
+            <!-- Top 10 World -->
+            <div class="section-header">
+                <span class="section-title"><i data-lucide="globe"></i> Top 10 in World</span>
+                <span class="see-all" onclick="openSeeAll('top10','Top Charts')">See All <i data-lucide="chevron-right"
+                        size="14"></i></span>
+            </div>
+            <div class="scroll-row" id="row-top10"></div>
+
+            <!-- For You (Based on Preferred Genres) - placed below Top 10 -->
+            <div class="section-header">
+                <span class="section-title"><i data-lucide="heart-pulse"></i> For You - Based on Your Favourite
+                    Genres</span>
+                <span class="see-all" onclick="openSeeAll('for-you','For You')">See All <i data-lucide="chevron-right"
+                        size="14"></i></span>
+            </div>
+            <div class="scroll-row" id="row-for-you"></div>
+
+            <!-- Preferred Languages Trending -->
+            <div class="section-header">
+                <span class="section-title"><i data-lucide="globe"></i> Trending In Your Preferred Languages</span>
+                <span class="see-all" onclick="openSeeAll('preferred-lang','Preferred Languages')">See All <i
+                        data-lucide="chevron-right" size="14"></i></span>
+            </div>
+            <div class="scroll-row" id="row-preferred-langs"></div>
+
+            <!-- Trending Series -->
+            <div class="section-header">
+                <span class="section-title"><i data-lucide="tv"></i> Trending Series</span>
+                <span class="see-all" onclick="openSeeAll('trending-series','Web Series')">See All <i
+                        data-lucide="chevron-right" size="14"></i></span>
+            </div>
+            <div class="scroll-row" id="row-series"></div>
+
+            <!-- Action Hits -->
+            <div class="section-header">
+                <span class="section-title"><i data-lucide="flame"></i> Action Hits</span>
+                <span class="see-all" onclick="openSeeAll('action','Action')">See All <i data-lucide="chevron-right"
+                        size="14"></i></span>
+            </div>
+            <div class="scroll-row" id="row-action"></div>
+
+            <!-- Anime Box -->
+            <div class="section-header">
+                <span class="section-title"><i data-lucide="zap"></i> Anime Hits</span>
+                <span class="see-all" onclick="openSeeAll('anime','Anime')">See All <i data-lucide="chevron-right"
+                        size="14"></i></span>
+            </div>
+            <div class="scroll-row" id="row-anime"></div>
+
+            <!-- Horror Trending -->
+            <div class="section-header">
+                <span class="section-title"><i data-lucide="skull"></i> Horror Trending</span>
+                <span class="category-badge">Past Month</span>
+            </div>
+            <div class="scroll-row" id="row-horror"></div>
+
+            <!-- Romance Trending -->
+            <div class="section-header">
+                <span class="section-title"><i data-lucide="heart"></i> Romance Trending</span>
+                <span class="category-badge">Past Month</span>
+            </div>
+            <div class="scroll-row" id="row-romance"></div>
+
+            <!-- Series Trending -->
+            <div class="section-header">
+                <span class="section-title"><i data-lucide="book-open"></i> Series Trending</span>
+                <span class="category-badge">Past Month</span>
+            </div>
+            <div class="scroll-row" id="row-trending-series"></div>
+
+            <!-- Netflix Trending -->
+            <div class="section-header">
+                <span class="section-title"><i data-lucide="play"></i> Netflix Trending</span>
+                <span class="category-badge">Past Month</span>
+            </div>
+            <div class="scroll-row" id="row-netflix"></div>
+
+            <!-- Prime Trending (Strict Logic) -->
+            <div class="section-header">
+                <span class="section-title"><i data-lucide="crown"></i> Prime Video Only</span>
+                <span class="category-badge">Live Trending</span>
+            </div>
+            <div class="scroll-row" id="row-prime"></div>
+
+            <!-- Fantasy Trending -->
+            <div class="section-header">
+                <span class="section-title"><i data-lucide="sparkles"></i> Fantasy Trending</span>
+                <span class="category-badge">Past Month</span>
+            </div>
+            <div class="scroll-row" id="row-fantasy"></div>
+
+            <!-- New Releases -->
+            <div class="section-header">
+                <span class="section-title"><i data-lucide="clock"></i> New Releases</span>
+                <span class="category-badge">Past Month</span>
+            </div>
+            <div class="scroll-row" id="row-newreleases"></div>
+
+            <!-- Most Anticipated -->
+            <div class="section-header">
+                <span class="section-title"><i data-lucide="trending-up"></i> Most Anticipated</span>
+                <span class="category-badge">This Season</span>
+            </div>
+            <div class="scroll-row" id="row-anticipated"></div>
+
+            <!-- Premium Genre Row (Horizontal) -->
+            <div class="section-header"><span class="section-title">Browse Genres</span></div>
+            <div class="scroll-row genre-scroll-row" id="genre-grid-dynamic"></div>
+
+            <!-- Browse OTT Platforms (Dynamic) -->
+            <div class="section-header">
+                <span class="section-title"><i data-lucide="tv-2"></i> Browse OTT Platforms</span>
+            </div>
+            <div class="ott-scroll-row" id="ott-row-dynamic"></div>
+
+            <div style="height:100px;"></div>
+        </section>
+
+        <!-- === GENRE SCREEN === -->
+        <section id="genre-view" class="screen">
+            <div class="genre-header">
+                <div>
+                    <div
+                        style="color:var(--primary); font-weight:700; text-transform:uppercase; letter-spacing:1px; margin-bottom:5px;">
+                        Collection</div>
+                    <div class="genre-hero-title" id="genre-title">Action</div>
+                </div>
+                <div onclick="nav('home')"
+                    style="background:rgba(255,255,255,0.1); width:40px; height:40px; border-radius:50%; display:flex; align-items:center; justify-content:center; cursor:pointer;">
+                    <i data-lucide="x" color="white"></i>
+                </div>
+            </div>
+            <div class="grid-3 stagger-load" id="genre-grid"></div>
+            <div class="pagination">
+                <button class="page-btn" onclick="changeGenrePage(-1)"><i data-lucide="chevron-left" size="16"></i>
+                    Prev</button>
+                <span class="page-indicator" id="page-num">Page 1</span>
+                <button class="page-btn" onclick="changeGenrePage(1)">Next <i data-lucide="chevron-right"
+                        size="16"></i></button>
+            </div>
+        </section>
+
+        <!-- === OTT SCREEN === -->
+        <section id="ott-view" class="screen">
+            <div class="genre-header">
+                <div>
+                    <div
+                        style="color:var(--primary); font-weight:700; text-transform:uppercase; letter-spacing:1px; margin-bottom:5px;">
+                        Premium Content</div>
+                    <div class="genre-hero-title" id="ott-title">Provider</div>
+                </div>
+                <div onclick="nav('home')"
+                    style="background:rgba(255,255,255,0.1); width:40px; height:40px; border-radius:50%; display:flex; align-items:center; justify-content:center; cursor:pointer;">
+                    <i data-lucide="x" color="white"></i>
+                </div>
+            </div>
+            <div class="grid-3 stagger-load" id="ott-content-grid"></div>
+            <div class="pagination">
+                <button class="page-btn" onclick="changeOTTPage(-1)"><i data-lucide="chevron-left" size="16"></i>
+                    Prev</button>
+                <span class="page-indicator" id="ott-page-num">Page 1</span>
+                <button class="page-btn" onclick="changeOTTPage(1)">Next <i data-lucide="chevron-right"
+                        size="16"></i></button>
+            </div>
+        </section>
+
+        <!-- === SEARCH SCREEN (UPDATED with VOICE) === -->
+        <section id="search" class="screen">
+            <div class="search-header">
+                <div class="search-bar">
+                    <i data-lucide="search" color="#666"></i>
+                    <input type="text" class="search-input" id="search-input"
+                        placeholder="Search movies, anime, series...">
+
+                    <!-- NEW: VOICE SEARCH MIC -->
+                    <button class="mic-btn" id="voice-search-btn" onclick="startVoiceSearch()">
+                        <i data-lucide="mic" size="20"></i>
+                    </button>
+
+                    <div id="search-history-badge" class="search-history-badge" onclick="toggleSearchHistory(event)">
+                        History • 0</div>
+                    <div id="search-history-dropdown" aria-hidden="true"></div>
+                    <!-- NEW: Live Search Suggestions -->
+                    <div id="search-suggestions" class="search-suggestions"></div>
+                </div>
+                <div class="tags-row">
+                    <div class="tag active search-category" onclick="showSearchTab('trending', this)"><i
+                            data-lucide="flame"></i><span class="label">Trending</span></div>
+                    <div class="tag search-category" onclick="searchCategory(16, 'Animation', this)"><i
+                            data-lucide="zap"></i><span class="label">Animation</span></div>
+                    <div class="tag search-category" onclick="searchCategory(878, 'Sci-Fi', this)"><i
+                            data-lucide="cpu"></i><span class="label">Sci‑Fi</span></div>
+                    <div class="tag search-category" onclick="searchCategory(27, 'Horror', this)"><i
+                            data-lucide="skull"></i><span class="label">Horror</span></div>
+                    <div class="tag search-category" onclick="searchCategory(18, 'Drama', this)"><i
+                            data-lucide="film"></i><span class="label">Drama</span></div>
+                </div>
+            </div>
+
+            <div id="search-content">
+                <div id="tab-trending" class="stagger-load">
+                    <div class="grid-title"><i data-lucide="flame"></i> Hot this Week</div>
+                    <div class="grid-3" id="search-trending-grid"></div>
+                </div>
+                <div id="tab-results" class="stagger-load" style="display:none;">
+                    <div class="grid-title" id="results-title">Results</div>
+                    <div class="grid-3" id="search-results-grid"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- === WATCHLIST SCREEN === -->
+        <section id="watchlist" class="screen">
+            <div style="padding: 30px 20px 15px;">
+                <h1 style="font-size:2rem; font-weight:800; color:var(--primary); margin:0;">My Library</h1>
+                <p style="color:#666; margin-top:5px;">Your saved collection</p>
+            </div>
+            <div class="grid-3 stagger-load" id="watchlist-grid"></div>
+        </section>
+
+
+
+        <!-- === NEW COMPARISON MODAL === -->
+        <div class="comp-modal" id="comp-modal">
+            <div class="comp-header">
+                <div class="comp-title">
+                    <i data-lucide="git-compare" size="24"></i> Compare
+                </div>
+                <div class="comp-toggles">
+                    <button class="comp-toggle active" id="comp-type-movie"
+                        onclick="setCompType('movie')">Movies</button>
+                    <button class="comp-toggle" id="comp-type-tv" onclick="setCompType('tv')">Series</button>
+                </div>
+                <div onclick="toggleCompareModal()"
+                    style="background:rgba(255,255,255,0.1); width:36px; height:36px; border-radius:50%; display:flex; align-items:center; justify-content:center; cursor:pointer;">
+                    <i data-lucide="x" size="20"></i>
+                </div>
+            </div>
+
+            <div class="comp-body">
+                <div class="comp-slots">
+                    <!-- Slot 1 -->
+                    <div class="comp-slot" id="comp-slot-1" onclick="openCompSearch(1)">
+                        <div class="comp-placeholder">
+                            <i data-lucide="plus" size="28"></i>
+                            <span>Select First</span>
+                        </div>
+                    </div>
+                    <!-- VS Badge -->
+                    <div class="comp-vs">VS</div>
+                    <!-- Slot 2 -->
+                    <div class="comp-slot" id="comp-slot-2" onclick="openCompSearch(2)">
+                        <div class="comp-placeholder">
+                            <i data-lucide="plus" size="28"></i>
+                            <span>Select Second</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- COMPARISON DATA (Dynamically filled) -->
+                <div class="comp-data-container" id="comp-data"></div>
+            </div>
+
+            <!-- SEARCH OVERLAY FOR COMPARISON -->
+            <div class="comp-search-overlay" id="comp-search-overlay">
+                <div class="comp-search-bar">
+                    <input type="text" id="comp-search-input" placeholder="Search title..." autocomplete="off">
+                    <button onclick="closeCompSearch()"
+                        style="background:transparent; color:var(--primary); font-weight:700; border:none; cursor:pointer;">Cancel</button>
+                </div>
+                <div class="comp-results" id="comp-results"></div>
+            </div>
+        </div>
+
+        <!-- === SIGNUP MODAL (ENHANCED UI + ANIMATED AVATARS) === -->
+        <div class="signup-modal" id="signup-modal">
+            <div class="signup-container">
+                <i data-lucide="x" size="24" class="signup-close" onclick="closeSignupModal()"></i>
+                <h1 class="signup-title">Start Your Journey</h1>
+                <p class="signup-sub">Join CiniMate for the ultimate experience</p>
+
+                <div class="form-group">
+                    <label class="form-label">Name</label>
+                    <input type="text" class="form-input" id="signup-name" placeholder="John Doe">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Email</label>
+                    <input type="email" class="form-input" id="signup-email" placeholder="john@example.com">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Password</label>
+                    <input type="password" class="form-input" id="signup-password" placeholder="••••••••">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Select Your Persona</label>
+                    <div class="avatar-grid" id="signup-avatars"></div>
+                </div>
+
+                <button class="btn-signup" onclick="createAccount()">Create Account</button>
+            </div>
+        </div>
+
+        <!-- === PREVIEW MODAL (PLAY BUTTON UPDATE + COMPARISON) === -->
+        <div class="modal" id="modal">
+            <div class="close-btn" onclick="closeModal()"><i data-lucide="x"></i></div>
+
+            <!-- PLAY BUTTON OVER POSTER -->
+            <button class="modal-play-fab" onclick="playTrailer()">
+                <i data-lucide="play" fill="white" color="white" size="20" style="margin-left:3px;"></i>
+            </button>
+
+            <div class="modal-header">
+                <img src="" class="modal-cover" id="m-cover">
+            </div>
+
+            <div class="modal-body">
+                <div class="review-badge" id="review-badge">CineMate Review: 5 ★</div>
+
+                <h1 class="m-title" id="m-title">Title</h1>
+                <div class="m-meta" id="m-meta"></div>
+
+                <div class="action-row">
+                    <button class="btn-action play" onclick="playTrailer()">
+                        <i data-lucide="youtube"></i> Watch Trailer
+                    </button>
+                    <button class="btn-action" onclick="toggleWatchlist()" id="btn-watchlist">
+                        <i data-lucide="plus"></i> Add
+                    </button>
+                    <!-- NEW COMPARISON BUTTON -->
+                    <button class="btn-action" onclick="compareFromDetail()">
+                        <i data-lucide="git-compare"></i> Compare
+                    </button>
+                    <button class="btn-action" onclick="share()">
+                        <i data-lucide="share-2"></i>
+                    </button>
+                </div>
+
+                <!-- CRITIC SCORES (DYNAMIC) -->
+                <div class="critic-box" id="m-critic">
+                    <div class="critic-item">
+                        <i data-lucide="star" size="16" color="#FFD700" style="margin-bottom:4px;"></i>
+                        <span class="critic-score score-mid" id="score-imdb">-</span>
+                        <span class="critic-label">IMDb</span>
+                    </div>
+                    <div class="critic-item">
+                        <i data-lucide="citrus" size="16" color="#FF3D3D" style="margin-bottom:4px;"></i>
+                        <span class="critic-score score-high" id="score-rt">-</span>
+                        <span class="critic-label">Rotten Tomatoes</span>
+                    </div>
+                    <div class="critic-item">
+                        <i data-lucide="box" size="16" color="#00E676" style="margin-bottom:4px;"></i>
+                        <span class="critic-score score-high" id="score-meta">-</span>
+                        <span class="critic-label">Metacritic</span>
+                    </div>
+                </div>
+
+                <!-- Details Block -->
+                <div class="story-box">
+                    <h3 style="margin:0 0 15px 0; color:white;">Details</h3>
+                    <div class="detail-row">
+                        <span class="detail-label">Age Rating</span>
+                        <span class="detail-value" id="m-rating"
+                            style="color:var(--primary); font-weight:bold;">-</span>
+                    </div>
+                    <!-- ENRICHED DATA SLOTS -->
+                    <div class="detail-row" id="row-director" style="display:none;">
+                        <span class="detail-label">Director</span>
+                        <span class="detail-value" id="m-director">-</span>
+                    </div>
+                    <div class="detail-row" id="row-writer" style="display:none;">
+                        <span class="detail-label">Writer</span>
+                        <span class="detail-value" id="m-writer">-</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Countries</span>
+                        <span class="detail-value" id="m-countries">-</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Languages</span>
+                        <span class="detail-value" id="m-lang">-</span>
+                    </div>
+                    <!-- SERIES SPECIFIC -->
+                    <div class="detail-row" id="row-series-stats" style="display:none;">
+                        <span class="detail-label">Series Info</span>
+                        <span class="detail-value" id="m-series-stats" style="color:#fff;">-</span>
+                    </div>
+                    <!-- AUDIO / DUBBED -->
+                    <div class="detail-row">
+                        <span class="detail-label">Available Audio</span>
+                        <span class="detail-value" id="m-audio">-</span>
+                    </div>
+                </div>
+
+                <div class="story-box">
+                    <h3 style="margin:0 0 10px 0; color:white;">Storyline</h3>
+                    <p style="color:#aaa; line-height:1.6; margin:0;" id="m-desc">...</p>
+                    <!-- Extra Meta Box -->
+                    <div class="extra-meta-box" id="extra-meta-box" style="display:none;"></div>
+                </div>
+
+                <!-- SEASONS (New) -->
+                <div id="m-seasons-container" style="display:none; margin-bottom:30px;">
+                    <h3 style="color:white; margin-bottom:15px;">Seasons</h3>
+                    <div class="season-grid" id="m-seasons-grid"></div>
+                </div>
+
+                <!-- NEW: Season-Episode Review UI (Futuristic Design) -->
+                <div id="season-episode-review-container" class="season-episode-review" style="display:none;">
+                    <h3 style="color:white; margin:0 0 15px 0; display:flex; align-items:center; gap:10px;">
+                        <i data-lucide="bar-chart-3" size="20"></i> Episode Ratings
+                    </h3>
+                    <div class="season-tabs" id="episode-season-tabs"></div>
+                    <div class="episode-ratings-grid" id="episode-ratings-grid"></div>
+                    <div class="season-avg-box">
+                        <div>
+                            <div class="avg-label">Season Average</div>
+                            <div style="color:#888; font-size:0.75rem;">Powered by IMDb + OTT</div>
+                        </div>
+                        <div class="avg-score-big" id="season-avg-score">-</div>
+                    </div>
+                </div>
+
+                <div class="story-box">
+                    <h3 style="margin:0 0 10px 0; color:white;">Available On</h3>
+                    <div class="provider-row" id="m-providers"></div>
+                    <!-- Direct Link Button -->
+                    <div id="ott-direct-btn" style="margin-top:15px;"></div>
+                </div>
+
+                <h3 style="color:white; margin-bottom:15px;">Cast & Crew</h3>
+                <div class="scroll-row" id="m-cast" style="padding:0; margin-bottom:30px;"></div>
+                <!-- ENRICHED CREW SECTION -->
+                <div class="crew-grid" id="m-crew-enriched"></div>
+
+                <!-- BACKDROPS (New) -->
+                <div id="m-backdrops-container" style="display:none; margin-bottom:30px;">
+                    <h3 style="color:white; margin-bottom:15px;">Gallery</h3>
+                    <div class="backdrop-slider" id="m-backdrops"></div>
+                </div>
+
+                <!-- USER RATING -->
+                <div class="user-rating-box">
+                    <div style="color:#fff; font-weight:700; margin-bottom:5px;">Rate this Title</div>
+                    <div class="avg-rating" id="avg-rating-display">Average Rating: -</div>
+                    <div class="rating-stars" id="rating-stars">
+                        <!-- Wrapped in spans for better click handling with Lucide -->
+                        <button class="star-btn" onclick="rateMovie(1)"><i data-lucide="star"></i></button>
+                        <button class="star-btn" onclick="rateMovie(2)"><i data-lucide="star"></i></button>
+                        <button class="star-btn" onclick="rateMovie(3)"><i data-lucide="star"></i></button>
+                        <button class="star-btn" onclick="rateMovie(4)"><i data-lucide="star"></i></button>
+                        <button class="star-btn" onclick="rateMovie(5)"><i data-lucide="star"></i></button>
+                    </div>
+                </div>
+
+                <!-- RELATED MOVIES -->
+                <div class="grid-title"><i data-lucide="film"></i> You Might Also Like</div>
+                <div class="grid-3" id="m-related" style="padding:0; margin-bottom:50px;"></div>
+                <div style="height:50px;"></div>
+
+            </div>
+        </div>
+
+        <!-- === AI RECOMMENDATION FLOATING PANEL === -->
+        <div id="ai-floating-panel" class="ai-floating-panel" aria-hidden="true">
+            <div class="ai-panel-header">
+                <div class="item"><i data-lucide="sparkles" size="18" fill="var(--primary)" color="var(--primary)"></i>
+                    CiniMate AI</div>
+                <div class="close-ai" onclick="toggleAiView()"><i data-lucide="x"></i></div>
+            </div>
+            <div class="ai-chat-body" id="ai-chat-list">
+                <div class="ai-message ai-msg-bot">
+                    Hello! I'm your cinematic assistant. Ask me anything or pick a quick prompt below.
+                </div>
+            </div>
+            <!-- Quick Chips -->
+            <div class="ai-chips-container">
+                <div class="ai-chip" onclick="fillAiPrompt('Best sci-fi movies on Netflix')">Sci-Fi on Netflix</div>
+                <div class="ai-chip" onclick="fillAiPrompt('Underrated thrillers 2024')">Underrated Thrillers</div>
+                <div class="ai-chip" onclick="fillAiPrompt('Movies like Interstellar')">Like Interstellar</div>
+            </div>
+            <!-- Input Area -->
+            <div class="ai-input-wrapper">
+                <input type="text" id="ai-input" placeholder="Ask for a movie..." autocomplete="off">
+                <button onclick="sendAiMessage()"><i data-lucide="send" size="18"></i></button>
+            </div>
+        </div>
+
+        <!-- === NAV DOCK (UPDATED) === -->
+        <nav class="nav">
+            <div class="nav-item active" onclick="nav('home', this)">
+                <i data-lucide="home"></i>
+            </div>
+            <div class="nav-item" onclick="nav('search', this)">
+                <i data-lucide="search"></i>
+            </div>
+
+            <!-- AI ICON (Main Trigger) -->
+            <div class="nav-item" onclick="toggleAiView()">
+                <div class="ai-nav-btn">
+                    <i data-lucide="sparkles" fill="white" color="white" size="20"></i>
+                </div>
+            </div>
+
+            <!-- COMPARISON ICON -->
+            <div class="nav-item" onclick="toggleCompareModal()">
+                <i data-lucide="git-compare"></i>
+            </div>
+
+            <div class="nav-item" onclick="nav('watchlist', this)">
+                <i data-lucide="heart"></i>
+            </div>
+
+        </nav>
+
+        <!-- Backdrop ensuring modals and trailers appear above posters -->
+        <div id="modal-backdrop" class="modal-backdrop" aria-hidden="true"></div>
+
+        <!-- In-app Trailer Player (ENHANCED) -->
+        <div id="trailer-player" aria-hidden="true">
+            <div class="tp-backdrop" onclick="closeTrailer()"></div>
+            <div class="tp-window" role="dialog" aria-modal="true">
+                <div class="tp-controls" id="tp-custom-controls">
+                    <!-- NEW: Quality and Audio Selectors -->
+                    <div class="tp-selector-group">
+                        <select class="tp-quality-select" id="tp-quality-select" title="Video Quality">
+                            <option value="auto">Auto</option>
+                            <option value="480p">480p</option>
+                            <option value="720p">720p HD</option>
+                            <option value="1080p">1080p FHD</option>
+                            <option value="2k">2K</option>
+                        </select>
+                        <select class="tp-audio-select" id="tp-audio-select" title="Audio Language">
+                            <option value="original">Original</option>
+                        </select>
+                    </div>
+                    <button class="tp-btn" id="tp-min-btn" title="Minimize" onclick="minimizeTrailer()"><i
+                            data-lucide="minus" class="tp-icon"></i></button>
+                    <button class="tp-btn" id="tp-max-btn" title="Maximize" onclick="toggleMaximizeTrailer()"><i
+                            data-lucide="maximize" class="tp-icon"></i></button>
+                    <button class="tp-btn" id="tp-fs-btn" title="Fullscreen" onclick="toggleFullScreenTrailer()"><i
+                            data-lucide="maximize-2" class="tp-icon"></i></button>
+                    <button class="tp-btn tp-close tp-btn-danger" id="tp-close-btn" title="Close"
+                        onclick="closeTrailer()"><i data-lucide="x" class="tp-icon"></i></button>
+                </div>
+                <div id="tp-content"></div>
+            </div>
+        </div>
+
+        <!-- App language selector (Hidden per requirements) -->
+        <div id="app-lang" style="display:none !important;">
+            <select id="app-language-select" onchange="setAppLanguage(this.value)">
+                <option value="en-US">English</option>
+                <option value="hi-IN">Hindi</option>
+                <option value="te-IN">Telugu</option>
+                <option value="ta-IN">Tamil</option>
+                <option value="ml-IN">Malayalam</option>
+                <option value="kn-IN">Kannada</option>
+                <option value="ko-KR">Korean</option>
+                <option value="zh-CN">Mandarin</option>
+                <option value="es-ES">Spanish</option>
+            </select>
+        </div>
+
+    </div>
+
+    <script>
+        // --- CONFIG ---
+        const API_KEY = '3fd2be6f0c70a2a598f084ddfb75487c'; // TMDB KEY
+        const BASE_URL = 'https://api.themoviedb.org/3';
+        const IMG_BASE = 'https://image.tmdb.org/t/p/w500';
+        const ORIG_BASE = 'https://image.tmdb.org/t/p/original';
+        // ENRICHMENT API
+        const ENRICH_API_BASE = 'https://imdb.iamidiotareyoutoo.com/search';
+
+        // --- STATE ---
+        let heroMovies = [];
+        let heroIndex = 0;
+        let heroInterval;
+        let currentMovie = null;
+        let watchlist = JSON.parse(localStorage.getItem('cinimate_watchlist')) || [];
+        let ratings = JSON.parse(localStorage.getItem('cinimate_ratings')) || {};
+        // App language used for TMDB requests
+        let currentLanguage = localStorage.getItem('cinimate_lang') || 'en-US';
+        // Preferred language to request trailers with
+        let trailerLanguage = localStorage.getItem('cinimate_trailer_lang') || currentLanguage;
+        // Cache for Enrichment Data
+        const enrichmentCache = new Map();
+
+        // GENRE PAGINATION STATE
+        let currentGenreId = null;
+        let currentGenreName = '';
+        let currentGenrePage = 1;
+
+        // COMPARISON STATE
+        let compState = {
+            slot1: null,
+            slot2: null,
+            activeSlot: 1, // 1 or 2
+            type: 'movie' // 'movie' or 'tv'
+        };
+
+        // --- INIT FUNCTION ---
+        async function initData() {
+            try {
+                // 1. Home Page: Live Trending
+                const trending = await api('/trending/all/day');
+                heroMovies = trending.results.slice(0, 6);
+                renderHero(heroMovies[0]);
+                renderTop10(trending.results.slice(0, 10));
+
+                // Trending Series
+                const series = await api('/trending/tv/week');
+                renderRow(series.results, 'row-series', 'tv');
+
+                // Action Hits
+                const action = await api('/discover/movie?with_genres=28&sort_by=popularity.desc');
+                renderRow(action.results, 'row-action', 'movie');
+
+                // Anime
+                const anime = await api('/discover/tv?with_genres=16&with_original_language=ja&sort_by=popularity.desc');
+                renderRow(anime.results, 'row-anime', 'tv');
+
+                renderGrid(trending.results, 'search-trending-grid');
+
+                // Load new trending categories and HYPE STORM
+                await initNewCategories();
+            } catch (e) {
+                console.error('initData failed:', e);
+            }
+        }
+
+        // --- ENRICHMENT LOGIC ---
+        async function fetchEnrichment(imdbId) {
+            if (!imdbId) return null;
+            if (enrichmentCache.has(imdbId)) return enrichmentCache.get(imdbId);
+
+            try {
+                // Using the user-specified API for deep enrichment
+                const res = await fetch(`${ENRICH_API_BASE}?tt=${imdbId}`);
+                const data = await res.json();
+                if (data) {
+                    enrichmentCache.set(imdbId, data);
+                    return data;
+                }
+            } catch (e) {
+                console.warn('Enrichment fetch failed for', imdbId, e);
+            }
+            return null;
+        }
+
+        // Function to update the Modal UI with enriched data
+        function updateModalEnrichment(data) {
+            if (!data) return;
+
+            // 1. Crew Info (Director/Writers)
+            if (data.short && (data.short.director || data.short.creator)) {
+                const directors = data.short.director || data.short.creator; // often array or string
+                const dirRow = document.getElementById('row-director');
+                const dirVal = document.getElementById('m-director');
+                if (directors) {
+                    dirRow.style.display = 'flex';
+                    dirVal.innerText = Array.isArray(directors) ? directors.map(d => d.name).join(', ') : (directors.name || directors);
+                }
+            }
+
+            // Writers from 'top' object often richer
+            if (data.top && data.top.plot && data.top.plot.writers) {
+                const writers = data.top.plot.writers;
+                const wRow = document.getElementById('row-writer');
+                const wVal = document.getElementById('m-writer');
+                if (writers && writers.length) {
+                    wRow.style.display = 'flex';
+                    wVal.innerText = writers.map(w => w.name).join(', ');
+                }
+            }
+
+            // 2. Enhanced Ratings (Live Viral)
+            if (data.top && data.top.ratings) {
+                const rCount = data.top.ratings.ratingCount ? data.top.ratings.ratingCount.toLocaleString() : '';
+                const rVal = data.top.ratings.rating || data.top.ratings.aggregateRating;
+
+                if (rVal) {
+                    // Add a live badge next to the title or rating area
+                    const ratingArea = document.getElementById('m-meta');
+                    // Remove old badge if exists
+                    const oldBadge = ratingArea.querySelector('.meta-badge-live');
+                    if (oldBadge) oldBadge.remove();
+
+                    const badge = document.createElement('span');
+                    badge.className = 'meta-badge-live';
+                    badge.innerHTML = `<i data-lucide="activity" size="10" style="vertical-align:middle"></i> Live: ${rVal}/10`;
+                    ratingArea.appendChild(badge);
+                    lucide.createIcons();
+                }
+            }
+
+            // 3. Extra Keywords / Meta in "Extra Meta Box"
+            const metaBox = document.getElementById('extra-meta-box');
+            if (data.short && data.short.keywords) {
+                metaBox.style.display = 'block';
+                const keys = data.short.keywords.split(',').slice(0, 5).join(' • ');
+                metaBox.innerHTML = `<strong style="color:var(--primary)">Keywords:</strong> <span style="color:#aaa; font-size:0.85rem;">${keys}</span>`;
+            }
+
+            // 4. Crew Pills (Actors with real names sometimes better here)
+            if (data.short && data.short.actor) {
+                const crewContainer = document.getElementById('m-crew-enriched');
+                crewContainer.innerHTML = '';
+                data.short.actor.forEach(a => {
+                    const name = a.name;
+                    if (name) {
+                        crewContainer.innerHTML += `
+                    <div class="crew-pill" onclick="window.openCastSearch('${name.replace(/'/g, "\\'")}')">
+                        <i data-lucide="user" size="12"></i> ${name}
+                    </div>
+                `;
+                    }
+                });
+                lucide.createIcons();
+            }
+        }
+
+        // --- INIT ---
+        window.onload = async () => {
+            lucide.createIcons();
+            await initData();
+            document.getElementById('loader').style.display = 'none';
+            document.getElementById('app').classList.add('loaded');
+            startHeroRotator();
+            renderWatchlist();
+
+            // set language selector to current value
+            const langSel = document.getElementById('app-language-select'); if (langSel) langSel.value = currentLanguage;
+
+            // Network Listeners
+            window.addEventListener('offline', () => {
+                document.getElementById('offline-overlay').classList.add('active');
+            });
+            window.addEventListener('online', () => {
+                document.getElementById('offline-overlay').classList.remove('active');
+            });
+            try { if (typeof updateSearchHistoryBadge === 'function') updateSearchHistoryBadge(); } catch (e) { }
+        };
+
+        // Double-tap reload on mobile
+        const IS_TOUCH = ('ontouchstart' in window) || navigator.maxTouchPoints > 0;
+        if (IS_TOUCH) {
+            let lastTap = 0;
+            document.getElementById('app').addEventListener('touchend', (e) => {
+                const tag = e.target.tagName && e.target.tagName.toLowerCase();
+                if (tag === 'input' || tag === 'textarea' || e.target.isContentEditable) return;
+                const now = Date.now();
+                if (now - lastTap < 300) {
+                    e.preventDefault();
+                    refreshCurrentScreen();
+                }
+                lastTap = now;
+            }, { passive: true });
+        }
+
+        async function refreshCurrentScreen() {
+            showToast('Refreshing...');
+            try {
+                await initData();
+                renderWatchlist();
+                // renderAccountPage();
+                lucide.createIcons();
+                showToast('Refreshed');
+            } catch (e) {
+                showToast('Refresh failed');
+                console.error(e);
+            }
+        }
+
+        function normalizeScrollRows() {
+            document.querySelectorAll('#home > .scroll-row, #home .scroll-row').forEach(r => {
+                r.classList.add('pad-sides');
+            });
+        }
+        normalizeScrollRows();
+
+        // Language mapping for preferred-langs feature
+        const LANG_TO_CODE = { 'English': 'en', 'Hindi': 'hi', 'Telugu': 'te', 'Tamil': 'ta', 'Malayalam': 'ml', 'Kannada': 'kn', 'Korean': 'ko', 'Mandarin': 'zh', 'Spanish': 'es' };
+        const CODE_TO_LANG = Object.fromEntries(Object.entries(LANG_TO_CODE).map(a => a.reverse()));
+
+        function getLangName(code) {
+            if (!code) return 'N/A';
+            if (CODE_TO_LANG[code]) return CODE_TO_LANG[code];
+            try { return new Intl.DisplayNames(['en'], { type: 'language' }).of(code); } catch (e) { return code.toUpperCase(); }
+        }
+
+        async function fetchPreferredLanguageSection() {
+            const user = JSON.parse(localStorage.getItem('cinimate_user'));
+            const container = document.getElementById('row-preferred-langs');
+            if (!container) return;
+            container.innerHTML = '';
+            if (!user || !user.prefs || !user.prefs.langs || user.prefs.langs.length === 0) {
+                container.innerHTML = '<div style="padding:18px; color:#888;">Select preferred languages in your profile to see localized trending.</div>';
+                return;
+            }
+            const codes = user.prefs.langs.map(l => LANG_TO_CODE[l]).filter(Boolean);
+            const results = [];
+            for (const code of codes) {
+                try {
+                    const res = await api(`/discover/movie?with_original_language=${code}&sort_by=popularity.desc`);
+                    (res.results || []).slice(0, 6).forEach(r => results.push(r));
+                } catch (e) { console.warn('lang fetch failed', e); }
+            }
+            const uniq = [];
+            const seen = new Set();
+            for (const r of results) {
+                if (!seen.has(r.id)) { uniq.push(r); seen.add(r.id); }
+            }
+            renderRow(uniq.slice(0, 12), 'row-preferred-langs');
+        }
+
+        async function fetchForYouByGenres() {
+            const user = JSON.parse(localStorage.getItem('cinimate_user'));
+            const containerId = 'row-for-you';
+            const container = document.getElementById(containerId);
+            if (!container) return;
+            container.innerHTML = '';
+            let genres = (user && user.prefs && user.prefs.genres) || [];
+            if (!genres || genres.length === 0) genres = [28, 35, 18];
+            let accum = [];
+            for (const g of genres) {
+                try {
+                    const res = await api(`/discover/movie?with_genres=${g}&sort_by=popularity.desc`);
+                    accum.push(...(res.results || []).slice(0, 6));
+                } catch (e) { console.warn('genre fetch error', e); }
+            }
+            const uniq = []; const seen = new Set();
+            for (const r of accum) { if (!seen.has(r.id)) { uniq.push(r); seen.add(r.id); } }
+            renderRow(uniq.slice(0, 12), containerId);
+        }
+
+        window.openSeeAll = async (key, title) => {
+            nav('genre-view', document.querySelectorAll('.nav-item')[1]);
+            document.getElementById('genre-title').innerText = title;
+            document.getElementById('genre-grid').innerHTML = '<div style="color:#666">Loading...</div>';
+
+            try {
+                let res;
+                switch (key) {
+                    case 'top10':
+                        res = await api('/trending/all/week');
+                        renderGrid(res.results, 'genre-grid');
+                        break;
+                    case 'trending-series':
+                        res = await api('/trending/tv/week');
+                        renderGrid(res.results, 'genre-grid');
+                        break;
+                    case 'action':
+                        res = await api('/discover/movie?with_genres=28&sort_by=popularity.desc');
+                        renderGrid(res.results, 'genre-grid');
+                        break;
+                    case 'anime':
+                        res = await api('/discover/tv?with_genres=16&sort_by=popularity.desc');
+                        renderGrid(res.results, 'genre-grid');
+                        break;
+                    case 'preferred-lang':
+                        await fetchPreferredLanguageSection();
+                        const grid = document.getElementById('genre-grid');
+                        grid.innerHTML = document.getElementById('row-preferred-langs').innerHTML || '<div style="color:#666">No data</div>';
+                        break;
+                    case 'for-you':
+                        await fetchForYouByGenres();
+                        document.getElementById('genre-grid').innerHTML = document.getElementById('row-for-you').innerHTML || '<div style="color:#666">No data</div>';
+                        break;
+                    default:
+                        res = await api('/trending/all/day');
+                        renderGrid(res.results, 'genre-grid');
+                        break;
+                }
+            } catch (e) {
+                document.getElementById('genre-grid').innerHTML = '<div style="color:#666">Failed to load. Try again.</div>';
+                console.error(e);
+            }
+        }
+
+        const updateNavAvatar = () => {
+            // Function removed as Account section is deleted
+        }
+
+        window.addEventListener('load', () => {
+            fetchPreferredLanguageSection();
+            fetchForYouByGenres();
+        });
+
+        const mb = document.getElementById('modal-backdrop'); if (mb) mb.addEventListener('click', closeModal);
+
+        // --- HERO LOGIC ---
+        function renderHero(movie) {
+            if (!movie) return;
+            const container = document.getElementById('hero-slider-container');
+            const oldLayer = container.querySelector('.hero-bg-layer.active');
+
+            const newLayer = document.createElement('div');
+            newLayer.className = 'hero-bg-layer';
+            newLayer.style.backgroundImage = `url('${ORIG_BASE}${movie.backdrop_path}')`;
+            container.appendChild(newLayer);
+
+            const title = document.getElementById('h-title');
+            title.style.opacity = 0;
+
+            setTimeout(() => {
+                newLayer.classList.add('active');
+                if (oldLayer) setTimeout(() => oldLayer.remove(), 1200);
+
+                title.innerText = movie.title || movie.name;
+                document.getElementById('h-tag').innerText = `Trending #${heroMovies.indexOf(movie) + 1}`;
+                document.getElementById('h-meta').innerHTML = `
+            <span>${(movie.release_date || movie.first_air_date || '').split('-')[0]}</span> • 
+            <span style="color:var(--primary)">${movie.media_type === 'tv' ? 'Series' : 'Movie'}</span> • 
+            <span><i data-lucide="star" style="width:12px"></i> ${movie.vote_average.toFixed(1)}</span>
+        `;
+                title.style.opacity = 1;
+                currentMovie = movie;
+            }, 100);
+        }
+
+        function startHeroRotator() {
+            heroInterval = setInterval(() => {
+                heroIndex = (heroIndex + 1) % heroMovies.length;
+                renderHero(heroMovies[heroIndex]);
+            }, 5000);
+        }
+
+        // --- RENDERERS ---
+        function renderRow(items, elId, type) {
+            const el = document.getElementById(elId);
+            if (!el) return;
+
+            const now = new Date();
+            // Special Layout for Upcoming
+            if (elId === 'row-upcoming') {
+                el.innerHTML = items.map(m => {
+                    const release = m.release_date || m.first_air_date || 'TBA';
+                    const poster = m.backdrop_path ? IMG_BASE + m.backdrop_path : (m.poster_path ? IMG_BASE + m.poster_path : 'https://via.placeholder.com/300x169');
+                    return `
+                <div class="card-hype" onclick="openModal(${m.id}, '${type || m.media_type || 'movie'}')">
+                    <img src="${poster}" loading="lazy">
+                    <div class="hype-overlay">
+                        <div class="hype-title">${m.title || m.name}</div>
+                        <div class="hype-date">${release}</div>
+                    </div>
+                </div>
+            `;
+                }).join('');
+                return;
+            }
+
+            const html = items.map(m => {
+                const release = m.release_date || m.first_air_date || '';
+                const isUpcoming = release ? (new Date(release) > now) : false;
+                const mediaType = type || m.media_type || 'movie';
+                const poster = m.poster_path ? IMG_BASE + m.poster_path : 'https://via.placeholder.com/300x450?text=No+Image';
+                return `
+            <div class="card" onclick="openModal(${m.id}, '${mediaType}')">
+                <img src="${poster}" loading="lazy">
+                ${isUpcoming ? `<div class="badge-upcoming">Upcoming</div>` : ''}
+                <div class="rating-badge">${(m.vote_average || 0).toFixed(1)}</div>
+                <button class="card-trailer-btn" onclick="openTrailerInApp(event, ${m.id}, '${mediaType}')" title="Watch Trailer"><i data-lucide="play" size="14"></i></button>
+            </div>
+        `;
+            }).join('');
+            el.innerHTML = html;
+            try { lucide.createIcons(); } catch (e) { }
+            try { initTrailerLanguageSelector(); } catch (e) { console.debug('initTrailerLanguageSelector failed', e); }
+        }
+
+        function renderTop10(items) {
+            const el = document.getElementById('row-top10');
+            el.innerHTML = items.map((m, i) => `
+        <div class="card-top10" onclick="openModal(${m.id}, '${m.media_type}')">
+            <div class="card">
+                <img src="${IMG_BASE}${m.poster_path}" loading="lazy">
+            </div>
+            <div class="rank-number">${i + 1}</div>
+        </div>
+    `).join('');
+        }
+
+        function renderGrid(items, elId) {
+            const el = document.getElementById(elId);
+            el.classList.remove('stagger-load');
+            void el.offsetWidth;
+            el.classList.add('stagger-load');
+
+            el.innerHTML = items.map(m => `
+        <div class="card" onclick="openModal(${m.id}, '${m.media_type || 'movie'}')" style="width:100%; aspect-ratio:2/3;">
+            <img src="${IMG_BASE}${m.poster_path}" loading="lazy">
+            <div class="rating-badge">${m.vote_average.toFixed(1)}</div>
+            <button class="card-trailer-btn" onclick="openTrailerInApp(event, ${m.id}, '${m.media_type || 'movie'}')" title="Watch Trailer"><i data-lucide="play" size="14"></i></button>
+        </div>
+    `).join('');
+            try { lucide.createIcons(); } catch (e) { }
+        }
+
+        // --- GENRE PAGE LOGIC ---
+        window.openGenrePage = async (id, name) => {
+            currentGenreId = id;
+            currentGenreName = name;
+            currentGenrePage = 1;
+
+            nav('genre-view', document.querySelectorAll('.nav-item')[1]);
+            document.getElementById('genre-title').innerText = name;
+            document.getElementById('genre-grid').innerHTML = '<div style="color:#666">Loading...</div>';
+            updatePageIndicator();
+
+            await fetchGenreData();
+        }
+
+        async function fetchGenreData() {
+            let res;
+            const pageParam = `&page=${currentGenrePage}`;
+
+            if (currentGenreName === 'Top Charts') {
+                res = await api(`/movie/top_rated?${pageParam}`);
+            } else if (currentGenreName === 'Web Series') {
+                res = await api(`/trending/tv/week?${pageParam}`);
+            } else {
+                res = await api(`/discover/movie?with_genres=${currentGenreId}&sort_by=vote_count.desc&vote_average.gte=6${pageParam}`);
+            }
+
+            renderGrid(res.results, 'genre-grid');
+            document.getElementById('genre-view').scrollTop = 0;
+        }
+
+        window.changeGenrePage = (direction) => {
+            const newPage = currentGenrePage + direction;
+            if (newPage < 1) return;
+            currentGenrePage = newPage;
+            updatePageIndicator();
+            fetchGenreData();
+        }
+
+        function updatePageIndicator() {
+            document.getElementById('page-num').innerText = `Page ${currentGenrePage}`;
+        }
+
+        // --- MODAL & DETAILS (ENHANCED) ---
+        window.infoHero = () => openModal(currentMovie.id, currentMovie.media_type);
+
+        window.openModal = async (id, type = 'movie') => {
+            clearInterval(heroInterval);
+
+            // Clear previous enriched data
+            document.getElementById('row-director').style.display = 'none';
+            document.getElementById('row-writer').style.display = 'none';
+            document.getElementById('m-crew-enriched').innerHTML = '';
+            document.getElementById('extra-meta-box').style.display = 'none';
+            const oldBadge = document.querySelector('.meta-badge-live'); if (oldBadge) oldBadge.remove();
+
+            // FETCH EXTRA DATA: IMAGES & SEASONS (for TV) & EXTERNAL IDS
+            const data = await api(`/${type}/${id}?append_to_response=credits,watch/providers,videos,external_ids,release_dates,similar,images,seasons`);
+            currentMovie = { ...data, media_type: type };
+
+            // TRIGGER ENRICHMENT IF IMDB ID EXISTS
+            const imdbId = data.imdb_id || (data.external_ids && data.external_ids.imdb_id);
+            if (imdbId) {
+                // Non-blocking call to enrich data
+                fetchEnrichment(imdbId).then(updateModalEnrichment);
+            }
+
+            const primaryGenre = data.genres && data.genres.length > 0 ? data.genres[0].id : null;
+            let related = [];
+            if (primaryGenre) {
+                const relatedData = await api(`/discover/${type}?with_genres=${primaryGenre}&sort_by=popularity.desc&page=1`);
+                related = relatedData.results.filter(i => i.id !== id).slice(0, 12);
+            }
+
+            document.getElementById('m-cover').src = data.backdrop_path ? ORIG_BASE + data.backdrop_path : IMG_BASE + data.poster_path;
+            document.getElementById('m-title').innerText = data.title || data.name;
+            document.getElementById('m-desc').innerText = data.overview;
+
+            // UPCOMING BADGE
+            const release = data.release_date || data.first_air_date || '';
+            const isUpcoming = release ? (new Date(release) > new Date()) : false;
+            const year = release.split('-')[0];
+            const genres = data.genres.slice(0, 3).map(g => `<span class="m-tag">${g.name}</span>`).join('');
+            let upcomingHtml = isUpcoming ? `<span class="badge-upcoming-lg">UPCOMING</span>` : '';
+
+            let runtimeStr = '';
+            if (type === 'movie' && data.runtime) runtimeStr = `${data.runtime} min`;
+            else if (type === 'tv' && data.episode_run_time && data.episode_run_time.length) runtimeStr = `${data.episode_run_time[0]} min ep`;
+
+            document.getElementById('m-meta').innerHTML = `
+        ${upcomingHtml}
+        <span>${year}</span>
+        ${runtimeStr ? `<span>• ${runtimeStr}</span>` : ''}
+        ${genres}
+        <span class="m-tag" style="background:var(--primary); color:black;">${data.vote_average.toFixed(1)}</span>
+    `;
+
+            const langNames = data.spoken_languages.map(l => l.english_name || l.name).join(', ');
+            const countryNames = data.production_countries.map(c => c.name).join(', ');
+
+            document.getElementById('m-lang').innerText = langNames || 'Unknown';
+            document.getElementById('m-audio').innerText = langNames || 'Original Audio Only';
+            document.getElementById('m-countries').innerText = countryNames || 'International';
+
+            const tmdbScore = data.vote_average || 0;
+            const voteCount = data.vote_count || 0;
+            const imdbScore = Math.min(10, tmdbScore + (voteCount > 5000 ? 0.2 : voteCount > 1000 ? 0.1 : 0));
+            document.getElementById('score-imdb').innerText = imdbScore.toFixed(1) + '/10';
+
+            let rtScore = tmdbScore > 7 ? 60 + (tmdbScore - 7) * 8 : Math.max(20, tmdbScore * 9);
+            rtScore = Math.min(100, Math.round(rtScore));
+            document.getElementById('score-rt').innerText = rtScore + '%';
+
+            let metaScore = tmdbScore > 8 ? 70 + (tmdbScore - 8) * 15 : tmdbScore > 6 ? 50 + (tmdbScore - 6) * 10 : Math.max(0, tmdbScore * 8);
+            metaScore = Math.min(100, Math.round(metaScore));
+            document.getElementById('score-meta').innerText = metaScore;
+
+            let rating = 'NR';
+            if (type === 'movie' && data.release_dates) {
+                const us = data.release_dates.results.find(r => r.iso_3166_1 === 'US');
+                if (us) {
+                    const cert = us.release_dates.find(d => d.certification);
+                    if (cert) rating = cert.certification;
+                }
+            } else if (type === 'tv') rating = 'TV-MA';
+            document.getElementById('m-rating').innerText = rating || 'NR';
+
+            const seriesRow = document.getElementById('row-series-stats');
+            if (type === 'tv') {
+                seriesRow.style.display = 'flex';
+                document.getElementById('m-series-stats').innerText = `${data.number_of_seasons} Seasons • ${data.number_of_episodes} Episodes`;
+
+                // Render Seasons
+                const seasonsCont = document.getElementById('m-seasons-container');
+                const seasonsGrid = document.getElementById('m-seasons-grid');
+                if (data.seasons && data.seasons.length) {
+                    seasonsCont.style.display = 'block';
+                    seasonsGrid.innerHTML = data.seasons.map(s => `
+                <div class="season-card">
+                    <img class="season-poster" src="${s.poster_path ? IMG_BASE + s.poster_path : 'https://via.placeholder.com/150x225?text=No+Img'}">
+                    <div class="season-info">
+                        <span class="season-num">${s.name}</span>
+                        <span style="color:#primary">${s.episode_count} eps</span>
+                        ${s.vote_average ? `<div style="font-size:0.7rem; color:gold;">★ ${s.vote_average.toFixed(1)}</div>` : ''}
+                    </div>
+                </div>
+            `).join('');
+                } else { seasonsCont.style.display = 'none'; }
+            } else {
+                seriesRow.style.display = 'none';
+                document.getElementById('m-seasons-container').style.display = 'none';
+            }
+
+            const providers = data['watch/providers']?.results?.US?.flatrate;
+            const pContainer = document.getElementById('m-providers');
+            const ottBtnContainer = document.getElementById('ott-direct-btn');
+
+            if (providers) {
+                pContainer.innerHTML = providers.map(p => `<img src="${IMG_BASE}${p.logo_path}" class="provider-icon">`).join('');
+                const providerName = providers[0].provider_name;
+                const searchQuery = encodeURIComponent(`watch ${data.title || data.name} on ${providerName}`);
+                ottBtnContainer.innerHTML = `
+            <a href="https://www.google.com/search?q=${searchQuery}" target="_blank" style="text-decoration:none; width:100%;">
+                <button class="btn-action active" style="width:100%;">
+                    Watch on ${providerName} <i data-lucide="external-link" size="16"></i>
+                </button>
+            </a>
+        `;
+            } else {
+                pContainer.innerHTML = '<span style="color:#666">No stream info.</span>';
+                ottBtnContainer.innerHTML = '';
+            }
+
+            const cast = document.getElementById('m-cast');
+            cast.innerHTML = data.credits.cast.slice(0, 10).map(c => {
+                // Safe Cast Image Logic
+                const pImg = c.profile_path ? IMG_BASE + c.profile_path : `https://ui-avatars.com/api/?name=${encodeURIComponent(c.name)}&background=333&color=fff`;
+                return `
+            <div class="cast-member-card" onclick="openCastSearch('${c.name.replace(/'/g, "\\'")}')" ontouchstart="openCastSearch('${c.name.replace(/'/g, "\\'")}')" role="button" tabindex="0">
+                <img src="${pImg}" onerror="this.src='https://ui-avatars.com/api/?name=${encodeURIComponent(c.name)}&background=333&color=fff'">
+                <div style="font-size:0.7rem; color:#ccc; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${c.name}</div>
+            </div>
+        `;
+            }).join('');
+
+            // BACKDROPS LOGIC
+            const backdropCont = document.getElementById('m-backdrops-container');
+            const backdropSlider = document.getElementById('m-backdrops');
+            if (data.images && data.images.backdrops && data.images.backdrops.length > 0) {
+                backdropCont.style.display = 'block';
+                backdropSlider.innerHTML = data.images.backdrops.slice(0, 8).map(img => `
+            <div class="backdrop-item">
+                <img src="${IMG_BASE}${img.file_path}" loading="lazy">
+            </div>
+        `).join('');
+            } else {
+                backdropCont.style.display = 'none';
+            }
+
+            renderGrid(related, 'm-related');
+
+            updateWatchlistBtn();
+            renderRatingUI(id);
+            document.getElementById('modal').classList.add('open');
+            const backdrop = document.getElementById('modal-backdrop'); if (backdrop) backdrop.classList.add('show');
+            lucide.createIcons();
+        };
+
+        window.openCastSearch = (name) => {
+            window.open(`https://www.google.com/search?q=${encodeURIComponent(name)}`, '_blank');
+        }
+
+        function closeModal() {
+            document.getElementById('modal').classList.remove('open');
+            const backdrop = document.getElementById('modal-backdrop'); if (backdrop) backdrop.classList.remove('show');
+            startHeroRotator();
+        }
+
+        async function fetchMediaForImdb(imdbId) {
+            if (!imdbId) return null;
+            const url = `https://imdb.iamidiotareyoutoo.com/media/${imdbId}`;
+            try {
+                const headers = trailerLanguage ? { 'Accept-Language': trailerLanguage } : {};
+                const res = await fetch(url, { headers });
+                if (!res.ok) return null;
+                const ct = (res.headers.get('content-type') || '').toLowerCase();
+                if (ct.includes('application/json')) {
+                    const json = await res.json();
+                    const candidates = [];
+                    if (json.url) candidates.push(json.url);
+                    if (json.file) candidates.push(json.file);
+                    if (json.sources && Array.isArray(json.sources)) json.sources.forEach(s => { if (s.url) candidates.push(s.url); if (s.src) candidates.push(s.src); });
+                    if (json.results && Array.isArray(json.results)) json.results.forEach(r => { if (r.url) candidates.push(r.url); });
+                    if (typeof json === 'string' && json.startsWith('http')) candidates.push(json);
+                    return candidates.find(Boolean) || null;
+                } else if (ct.startsWith('video/')) {
+                    const blob = await res.blob();
+                    return URL.createObjectURL(blob);
+                } else {
+                    const txt = await res.text();
+                    if (txt && txt.trim().startsWith('http')) return txt.trim();
+                    try { const blob = await res.blob(); return URL.createObjectURL(blob); } catch (err) { return null; }
+                }
+            } catch (e) { return null; }
+        }
+
+        async function openTrailerByImdbId(imdbId, fallbackYoutubeKey) {
+            const player = document.getElementById('trailer-player');
+            const content = document.getElementById('tp-content');
+            content.innerHTML = `<div class="tp-spinner"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>`;
+            player.classList.add('open');
+            const win = document.querySelector('#trailer-player .tp-window'); if (win) { win.classList.remove('tp-minimized', 'tp-maximized'); }
+            try { lucide.createIcons(); } catch (e) { }
+
+            const mediaUrl = await fetchMediaForImdb(imdbId);
+            if (mediaUrl) {
+                content.innerHTML = `<video id="in-app-video" controls autoplay playsinline src="${mediaUrl}"></video>`;
+                // Re-attach custom controls listeners for HTML5 video
+                setTimeout(initVideoControls, 500);
+            } else if (fallbackYoutubeKey) {
+                content.innerHTML = `<iframe src="https://www.youtube.com/embed/${fallbackYoutubeKey}?autoplay=1&rel=0" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>`;
+            } else {
+                content.innerHTML = `<div style="padding:20px;color:#ccc;">Trailer not available.</div>`;
+            }
+            try { lucide.createIcons(); } catch (e) { }
+        }
+
+        // VIDEO CONTROLS LOGIC
+        function initVideoControls() {
+            const vid = document.getElementById('in-app-video');
+            const controls = document.getElementById('tp-custom-controls');
+            if (!vid || !controls) return;
+
+            // Check if we already added speed controls
+            if (controls.querySelector('.tp-speed-btn')) return;
+
+            // Add speed toggles
+            const speedBtn = document.createElement('button');
+            speedBtn.className = 'tp-btn tp-speed-btn';
+            speedBtn.innerHTML = '1x';
+            speedBtn.onclick = () => {
+                if (vid.playbackRate === 1) { vid.playbackRate = 1.5; speedBtn.innerHTML = '1.5x'; }
+                else if (vid.playbackRate === 1.5) { vid.playbackRate = 2; speedBtn.innerHTML = '2x'; }
+                else { vid.playbackRate = 1; speedBtn.innerHTML = '1x'; }
+            };
+            controls.insertBefore(speedBtn, controls.firstChild);
+
+            // Mock Quality Toggle
+            const qualBtn = document.createElement('button');
+            qualBtn.className = 'tp-btn';
+            qualBtn.innerHTML = 'HD';
+            qualBtn.onclick = () => showToast('Quality set to Auto (Best Available)');
+            controls.insertBefore(qualBtn, controls.firstChild);
+        }
+
+        async function openTrailerInApp(e, tmdbId, mediaType = 'movie') {
+            if (e && e.stopPropagation) e.stopPropagation();
+            try {
+                const data = await api(`/${mediaType}/${tmdbId}?append_to_response=external_ids,videos`);
+                const imdbId = data.imdb_id || (data.external_ids && data.external_ids.imdb_id) || null;
+                const youtubeKey = (data.videos && data.videos.results && data.videos.results.find(v => v.type === 'Trailer'))?.key || null;
+                await openTrailerByImdbId(imdbId, youtubeKey);
+            } catch (err) {
+                showToast('Failed to load trailer');
+            }
+        }
+
+        function minimizeTrailer() {
+            const win = document.querySelector('#trailer-player .tp-window');
+            if (win) { win.classList.add('tp-minimized'); win.classList.remove('tp-maximized'); }
+        }
+
+        function closeTrailer() {
+            const player = document.getElementById('trailer-player');
+            const content = document.getElementById('tp-content');
+            const vid = document.getElementById('in-app-video'); if (vid) { try { vid.pause(); vid.src = ''; } catch (e) { } }
+            content.innerHTML = '';
+            player.classList.remove('open');
+            try { if (document.fullscreenElement) document.exitFullscreen(); } catch (e) { }
+        }
+
+        function toggleMaximizeTrailer() {
+            const win = document.querySelector('#trailer-player .tp-window');
+            if (!win) return;
+            if (win.classList.contains('tp-maximized')) { win.classList.remove('tp-maximized'); }
+            else { win.classList.add('tp-maximized'); win.classList.remove('tp-minimized'); }
+        }
+
+        function toggleFullScreenTrailer() {
+            const win = document.querySelector('#trailer-player .tp-window');
+            if (!win) return;
+            if (!document.fullscreenElement) { if (win.requestFullscreen) win.requestFullscreen(); }
+            else { if (document.exitFullscreen) document.exitFullscreen(); }
+        }
+
+        window.playTrailer = async () => {
+            if (!currentMovie) return;
+            const imdbId = currentMovie.imdb_id || (currentMovie.external_ids && currentMovie.external_ids.imdb_id) || currentMovie.external_id || null;
+            const youtubeKey = (currentMovie.videos && currentMovie.videos.results && currentMovie.videos.results.find(v => v.type === 'Trailer'))?.key || null;
+            await openTrailerByImdbId(imdbId, youtubeKey);
+        }
+
+        function initTrailerLanguageSelector() {
+            const controls = document.querySelector('#trailer-player .tp-controls');
+            if (!controls) return;
+            if (document.getElementById('tp-lang-select')) return;
+
+            const sel = document.createElement('select');
+            sel.id = 'tp-lang-select';
+            sel.className = 'tp-lang-select';
+            const entries = Object.entries(LANG_TO_CODE);
+            const firstOpt = document.createElement('option'); firstOpt.value = currentLanguage; firstOpt.innerText = 'App Lang'; sel.appendChild(firstOpt);
+            entries.forEach(([name, code]) => {
+                const o = document.createElement('option'); o.value = code; o.innerText = name; sel.appendChild(o);
+            });
+            sel.value = trailerLanguage || currentLanguage;
+            sel.addEventListener('change', (ev) => {
+                trailerLanguage = ev.target.value;
+                localStorage.setItem('cinimate_trailer_lang', trailerLanguage);
+                showToast('Trailer language set: ' + trailerLanguage);
+            });
+            controls.insertBefore(sel, controls.firstChild);
+        }
+
+        window.share = async () => {
+            const title = currentMovie.title || currentMovie.name;
+            const text = `Check out ${title} on CiniMate!`;
+            if (navigator.share) {
+                try { await navigator.share({ title, text, url: window.location.href }); return; } catch (err) { }
+            }
+            try {
+                await navigator.clipboard.writeText(`${text} ${window.location.href}`);
+                showToast('Link copied to clipboard');
+            } catch (e) {
+                showToast("Share unavailable");
+            }
+        }
+
+        window.showToast = (msg) => {
+            const t = document.getElementById('toast');
+            document.getElementById('toast-msg').innerText = msg;
+            t.classList.add('show');
+            setTimeout(() => t.classList.remove('show'), 2500);
+        }
+
+        // --- VOICE SEARCH ---
+        window.startVoiceSearch = () => {
+            if (!('webkitSpeechRecognition' in window) && !('SpeechRecognition' in window)) {
+                showToast("Voice search not supported");
+                return;
+            }
+
+            const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+            const recognition = new SpeechRecognition();
+            recognition.lang = 'en-US';
+            recognition.interimResults = false;
+            recognition.maxAlternatives = 1;
+
+            const btn = document.getElementById('voice-search-btn');
+            btn.classList.add('listening');
+
+            recognition.start();
+
+            recognition.onresult = (e) => {
+                const text = e.results[0][0].transcript;
+                const input = document.getElementById('search-input');
+                input.value = text;
+                btn.classList.remove('listening');
+                // Trigger Input Event
+                input.dispatchEvent(new Event('input', { bubbles: true }));
+                showToast(`Searching for: ${text}`);
+            };
+
+            recognition.onerror = (e) => {
+                btn.classList.remove('listening');
+                showToast("Voice error. Try typing.");
+            };
+
+            recognition.onend = () => {
+                btn.classList.remove('listening');
+            }
+        };
+
+        // --- COMPARISON LOGIC (ENHANCED) ---
+        window.toggleCompareModal = () => {
+            document.getElementById('comp-modal').classList.toggle('open');
+        }
+
+        window.compareFromDetail = () => {
+            if (!currentMovie) return;
+            // Set type
+            setCompType(currentMovie.media_type || 'movie');
+            // Set Slot 1
+            compState.slot1 = currentMovie;
+            // Close Detail Modal, Open Compare Modal
+            closeModal();
+            document.getElementById('comp-modal').classList.add('open');
+            // Force Slot 2 selection active
+            compState.activeSlot = 2;
+            renderComparison();
+            // Prompt user
+            setTimeout(() => {
+                showToast("Select second title to compare");
+                document.getElementById('comp-slot-2').classList.add('pulse-border');
+                setTimeout(() => document.getElementById('comp-slot-2').classList.remove('pulse-border'), 2000);
+            }, 500);
+        }
+
+        window.setCompType = (type) => {
+            compState.type = type;
+            document.getElementById('comp-type-movie').classList.toggle('active', type === 'movie');
+            document.getElementById('comp-type-tv').classList.toggle('active', type === 'tv');
+
+            // Clear slots if type changes
+            compState.slot1 = null;
+            compState.slot2 = null;
+            renderComparison();
+        }
+
+        window.openCompSearch = (slot) => {
+            compState.activeSlot = slot;
+            const overlay = document.getElementById('comp-search-overlay');
+            overlay.classList.add('open');
+            document.getElementById('comp-search-input').focus();
+            document.getElementById('comp-search-input').value = '';
+            document.getElementById('comp-results').innerHTML = '';
+        }
+
+        window.closeCompSearch = () => {
+            document.getElementById('comp-search-overlay').classList.remove('open');
+        }
+
+        // Comparison Search Handler
+        let compSearchTimeout;
+        document.getElementById('comp-search-input').addEventListener('input', (e) => {
+            const val = e.target.value.trim();
+            clearTimeout(compSearchTimeout);
+            if (val.length > 2) {
+                compSearchTimeout = setTimeout(async () => {
+                    const results = await api(`/search/${compState.type}?query=${encodeURIComponent(val)}`);
+                    renderCompSearchResults(results.results || []);
+                }, 300);
+            }
+        });
+
+        function renderCompSearchResults(items) {
+            const container = document.getElementById('comp-results');
+            container.innerHTML = items.map(m => {
+                const poster = m.poster_path ? IMG_BASE + m.poster_path : 'https://via.placeholder.com/300x450?text=No+Img';
+                const year = (m.release_date || m.first_air_date || '').split('-')[0];
+                return `
+            <div onclick="selectCompItem(${m.id})" style="cursor:pointer;">
+                <img src="${poster}" style="width:100%; border-radius:8px;">
+                <div style="font-size:0.8rem; margin-top:4px; color:#ccc;">${m.title || m.name} (${year})</div>
+            </div>
+        `;
+            }).join('');
+        }
+
+        window.selectCompItem = async (id) => {
+            // Fetch full details
+            closeCompSearch();
+            const details = await api(`/${compState.type}/${id}?append_to_response=credits`);
+
+            if (compState.activeSlot === 1) compState.slot1 = details;
+            else compState.slot2 = details;
+
+            renderComparison();
+        }
+
+        function renderComparison() {
+            // Update Slots Visuals
+            updateCompSlot(1, compState.slot1);
+            updateCompSlot(2, compState.slot2);
+
+            // Update Data Table
+            const dataContainer = document.getElementById('comp-data');
+            if (!compState.slot1 || !compState.slot2) {
+                dataContainer.innerHTML = '<div style="text-align:center; color:#666; padding:20px;">Select two titles to compare stats</div>';
+                return;
+            }
+
+            const s1 = compState.slot1;
+            const s2 = compState.slot2;
+
+            // Comparison Logic Helpers
+            const getVal = (v) => v || '-';
+            const getYear = (d) => (d ? d.split('-')[0] : 'N/A');
+            const getRuntime = (m) => (compState.type === 'movie' ? (m.runtime ? m.runtime + ' min' : 'N/A') : (m.number_of_episodes ? m.number_of_episodes + ' Eps' : 'N/A'));
+            const getLang = (m) => getLangName(m.original_language);
+
+            // Winner highlighting & Percentages
+            const score1 = s1.vote_average || 0;
+            const score2 = s2.vote_average || 0;
+            const pop1 = s1.popularity || 0;
+            const pop2 = s2.popularity || 0;
+
+            // Helper for generating progress bar HTML
+            const renderBar = (val, max, isWinner) => `
+        <div class="comp-bar-container">
+            <div class="comp-bar-fill" style="width: ${(Math.min(val, max) / max) * 100}%;"></div>
+        </div>
+    `;
+
+            // Helper for cast stack
+            const renderCastStack = (cast) => {
+                if (!cast || !cast.length) return '-';
+                return `
+            <div class="comp-cast-stack">
+                ${cast.slice(0, 3).map(c => `
+                    <img class="comp-cast-face" src="${c.profile_path ? IMG_BASE + c.profile_path : `https://ui-avatars.com/api/?name=${encodeURIComponent(c.name)}&background=333&color=fff`}" />
+                `).join('')}
+            </div>
+        `;
+            }
+
+            // CineMate Choice Logic
+            let points1 = 0, points2 = 0;
+            if (score1 > score2) points1++; else if (score2 > score1) points2++;
+            if (pop1 > pop2) points1++; else if (pop2 > pop1) points2++;
+            // Newer?
+            const y1 = parseInt(getYear(s1.release_date || s1.first_air_date)) || 0;
+            const y2 = parseInt(getYear(s2.release_date || s2.first_air_date)) || 0;
+            if (y1 > y2) points1 += 0.5; else if (y2 > y1) points2 += 0.5;
+
+            const winner = points1 > points2 ? s1 : (points2 > points1 ? s2 : null);
+            let choiceText = "Both titles are excellent choices!";
+            if (winner) {
+                choiceText = `Based on higher ratings and trending metrics, <b>${winner.title || winner.name}</b> is the CineMate Choice.`;
+                if (Math.abs(score1 - score2) < 0.5) choiceText += " However, it's a very close call in terms of quality.";
+            }
+
+            dataContainer.innerHTML = `
+        <div class="comp-row">
+            <div class="comp-val-1 ${score1 >= score2 ? 'winner' : ''}">
+                ${score1.toFixed(1)} <i data-lucide="star" size="10" fill="currentColor"></i>
+                ${renderBar(score1, 10, score1 >= score2)}
+            </div>
+            <div class="comp-label">Rating</div>
+            <div class="comp-val-2 ${score2 >= score1 ? 'winner' : ''}">
+                ${score2.toFixed(1)} <i data-lucide="star" size="10" fill="currentColor"></i>
+                ${renderBar(score2, 10, score2 >= score1)}
+            </div>
+        </div>
+        <div class="comp-row">
+            <div class="comp-val-1">${getYear(s1.release_date || s1.first_air_date)}</div>
+            <div class="comp-label">Year</div>
+            <div class="comp-val-2">${getYear(s2.release_date || s2.first_air_date)}</div>
+        </div>
+        <div class="comp-row">
+            <div class="comp-val-1">${getRuntime(s1)}</div>
+            <div class="comp-label">${compState.type === 'movie' ? 'Length' : 'Eps'}</div>
+            <div class="comp-val-2">${getRuntime(s2)}</div>
+        </div>
+        <div class="comp-row">
+            <div class="comp-val-1">${getLang(s1)}</div>
+            <div class="comp-label">Lang</div>
+            <div class="comp-val-2">${getLang(s2)}</div>
+        </div>
+        <div class="comp-row">
+            <div class="comp-val-1 ${pop1 >= pop2 ? 'winner' : ''}">
+                ${Math.round(pop1)}
+                ${renderBar(pop1, Math.max(pop1, pop2, 100), pop1 >= pop2)}
+            </div>
+            <div class="comp-label">Trend</div>
+            <div class="comp-val-2 ${pop2 >= pop1 ? 'winner' : ''}">
+                ${Math.round(pop2)}
+                ${renderBar(pop2, Math.max(pop1, pop2, 100), pop2 >= pop1)}
+            </div>
+        </div>
+        <div class="comp-row">
+            <div class="comp-val-1" style="font-size:0.8rem;">${s1.genres.map(g => g.name).slice(0, 2).join(', ')}</div>
+            <div class="comp-label">Genre</div>
+            <div class="comp-val-2" style="font-size:0.8rem;">${s2.genres.map(g => g.name).slice(0, 2).join(', ')}</div>
+        </div>
+        <div class="comp-row">
+            <div class="comp-val-1">${renderCastStack(s1.credits?.cast)}</div>
+            <div class="comp-label">Cast</div>
+            <div class="comp-val-2">${renderCastStack(s2.credits?.cast)}</div>
+        </div>
+        <div class="comp-row" style="border:none; align-items:flex-start;">
+            <div class="comp-val-1" style="font-size:0.75rem; color:#888; text-align:left;">${s1.overview.slice(0, 80)}...</div>
+            <div class="comp-label"></div>
+            <div class="comp-val-2" style="font-size:0.75rem; color:#888; text-align:right;">${s2.overview.slice(0, 80)}...</div>
+        </div>
+        
+        <!-- CINEMATE CHOICE -->
+        <div class="cinemate-choice-box">
+            <div class="choice-title"><i data-lucide="sparkles"></i> CineMate Choice</div>
+            <div class="choice-text">${choiceText}</div>
+        </div>
+    `;
+            lucide.createIcons();
+        }
+
+        function updateCompSlot(num, data) {
+            const el = document.getElementById(`comp-slot-${num}`);
+            if (data) {
+                el.classList.add('filled');
+                el.innerHTML = `<img src="${data.poster_path ? IMG_BASE + data.poster_path : 'https://via.placeholder.com/300x450'}" />`;
+            } else {
+                el.classList.remove('filled');
+                el.innerHTML = `
+            <div class="comp-placeholder">
+                <i data-lucide="plus" size="28"></i>
+                <span>Select</span>
+            </div>
+        `;
+                lucide.createIcons();
+            }
+        }
+
+        // AI FUNCTIONS GUARDED (Empty for safety)
+        window.toggleAiModal = () => { }
+        window.clearAiChat = () => { }
+        window.fillAiInput = () => { }
+        window.sendAiMessage = () => { }
+
+        // --- SEARCH CATEGORY LOGIC (IN-PAGE) ---
+        window.searchCategory = async (genreId, genreName, el) => {
+            const row = el.parentElement;
+            row.querySelectorAll('.tag').forEach(t => t.classList.remove('active'));
+            el.classList.add('active');
+
+            document.getElementById('tab-trending').style.display = 'none';
+            const resultsContainer = document.getElementById('tab-results');
+            resultsContainer.style.display = 'block';
+
+            document.getElementById('results-title').innerText = `${genreName} Movies`;
+            document.getElementById('search-results-grid').innerHTML = '<div style="color:#666">Loading...</div>';
+
+            const res = await api(`/discover/movie?with_genres=${genreId}&sort_by=popularity.desc`);
+            renderGrid(res.results, 'search-results-grid');
+        }
+
+        // --- RATING LOGIC ---
+        window.rateMovie = (score) => {
+            if (!currentMovie) return;
+            ratings[currentMovie.id] = score;
+            localStorage.setItem('cinimate_ratings', JSON.stringify(ratings));
+            renderRatingUI(currentMovie.id);
+        }
+
+        function renderRatingUI(id) {
+            const score = ratings[id] || 0;
+            const btns = document.getElementById('rating-stars').querySelectorAll('.star-btn');
+            btns.forEach((btn, i) => {
+                const icon = btn.querySelector('svg') || btn.querySelector('i');
+                if (i < score) {
+                    btn.classList.add('active');
+                    if (icon) icon.setAttribute('fill', '#FFD700');
+                } else {
+                    btn.classList.remove('active');
+                    if (icon) icon.setAttribute('fill', 'none');
+                }
+            });
+            const badge = document.getElementById('review-badge');
+            if (score > 0) {
+                badge.style.display = 'block';
+                badge.innerText = `CineMate Review: ${score} ★`;
+            } else {
+                badge.style.display = 'none';
+            }
+        }
+
+        // --- WATCHLIST LOGIC ---
+        window.toggleWatchlist = () => {
+            const idx = watchlist.findIndex(m => m.id === currentMovie.id);
+            if (idx === -1) {
+                watchlist.push({
+                    id: currentMovie.id,
+                    poster_path: currentMovie.poster_path,
+                    vote_average: currentMovie.vote_average,
+                    media_type: currentMovie.media_type
+                });
+            } else {
+                watchlist.splice(idx, 1);
+            }
+            localStorage.setItem('cinimate_watchlist', JSON.stringify(watchlist));
+            updateWatchlistBtn();
+            renderWatchlist();
+        }
+
+        function updateWatchlistBtn() {
+            const btn = document.getElementById('btn-watchlist');
+            const exists = watchlist.some(m => m.id === currentMovie.id);
+            if (exists) {
+                btn.classList.add('active');
+                btn.innerHTML = `<i data-lucide="check"></i> Saved`;
+            } else {
+                btn.classList.remove('active');
+                btn.innerHTML = `<i data-lucide="plus"></i> Add`;
+            }
+            lucide.createIcons();
+        }
+
+        function renderWatchlist() {
+            renderGrid(watchlist, 'watchlist-grid');
+            if (watchlist.length === 0) {
+                document.getElementById('watchlist-grid').innerHTML = `
+            <div style="grid-column:1/-1; text-align:center; padding:50px; color:#666;">
+                <div style="font-size:1.15rem; font-weight:700; margin-bottom:8px;">No movies saved yet</div>
+                <div style="margin-bottom:14px; color:#888;">Save movies to build your personal library.</div>
+                <button class="btn-action" style="width:180px; margin:0 auto;" onclick="nav('home')">Browse Movies</button>
+            </div>
+        `;
+            }
+        }
+
+        // --- SEARCH ---
+        function updateSearchHistoryBadge() {
+            try {
+                const list = JSON.parse(localStorage.getItem('cinimate_search_history') || '[]');
+                const badge = document.getElementById('search-history-badge');
+                if (!badge) return;
+                if (list.length === 0) badge.innerText = 'History • 0';
+                else badge.innerText = `History • ${list.length}`;
+            } catch (e) { console.warn('history badge update failed', e); }
+        }
+
+        function toggleSearchHistory(e) {
+            e.stopPropagation();
+            const dd = document.getElementById('search-history-dropdown');
+            if (!dd) return;
+            if (dd.style.display === 'block') { dd.style.display = 'none'; }
+            else { renderSearchHistoryDropdown(); dd.style.display = 'block'; }
+        }
+
+        function renderSearchHistoryDropdown() {
+            const dd = document.getElementById('search-history-dropdown');
+            if (!dd) return;
+            const list = JSON.parse(localStorage.getItem('cinimate_search_history') || '[]');
+            dd.innerHTML = '';
+            if (!list || list.length === 0) {
+                dd.innerHTML = '<div class="hist-empty">No recent searches</div>';
+                dd.onclick = (ev) => ev.stopPropagation();
+                return;
+            }
+
+            list.forEach(item => {
+                const div = document.createElement('div');
+                div.className = 'hist-item';
+                div.innerText = item;
+                div.onclick = (ev) => {
+                    ev.stopPropagation();
+                    const input = document.getElementById('search-input');
+                    input.value = item;
+                    dd.style.display = 'none';
+                    input.dispatchEvent(new Event('input', { bubbles: true }));
+                };
+                dd.appendChild(div);
+            });
+
+            const actions = document.createElement('div');
+            actions.className = 'hist-actions';
+            actions.innerHTML = `
+        <button class="clear-btn" onclick="(function(e){ e.stopPropagation(); localStorage.removeItem('cinimate_search_history'); document.getElementById('search-history-dropdown').style.display='none'; updateSearchHistoryBadge(); })(event)">Clear</button>
+        <button class="close-btn" onclick="(function(e){ e.stopPropagation(); document.getElementById('search-history-dropdown').style.display='none'; })(event)">✕</button>
+    `;
+            dd.appendChild(actions);
+            dd.onclick = (ev) => ev.stopPropagation();
+        }
+
+        document.addEventListener('click', () => {
+            const dd = document.getElementById('search-history-dropdown'); if (dd) dd.style.display = 'none';
+        });
+
+        const searchInput = document.getElementById('search-input');
+        let searchTimeout;
+        searchInput.addEventListener('input', async (e) => {
+            const val = e.target.value.trim();
+            clearTimeout(searchTimeout);
+
+            if (val.length > 2) {
+                document.getElementById('tab-trending').style.display = 'none';
+                document.getElementById('tab-results').style.display = 'block';
+                searchTimeout = setTimeout(async () => {
+                    try {
+                        const results = await enhancedSearch(val);
+                        renderGrid(results.slice(0, 30), 'search-results-grid');
+                        document.getElementById('results-title').innerText = `Results for "${val}" (${results.length})`;
+                    } catch (err) {
+                        console.error('Search error:', err);
+                    }
+                }, 300);
+            } else {
+                document.getElementById('tab-trending').style.display = 'block';
+                document.getElementById('tab-results').style.display = 'none';
+            }
+        });
+
+        async function searchImdb(query) {
+            try {
+                const url = `https://imdb.iamidiotareyoutoo.com/search?q=${encodeURIComponent(query)}&tt=&lsn=1&v=1`;
+                const r = await fetch(url);
+                if (!r.ok) return [];
+                const j = await r.json();
+                if (Array.isArray(j)) return j.map(i => (i.title || i.name || i.t || '').toString().toLowerCase()).filter(Boolean);
+                if (j.results && Array.isArray(j.results)) return j.results.map(i => (i.title || i.name || i.t || '').toString().toLowerCase()).filter(Boolean);
+                if (j.title) return [j.title.toString().toLowerCase()];
+                return [];
+            } catch (e) { return []; }
+        }
+
+        async function enhancedSearch(query) {
+            const tmdbPromise = api(`/search/multi?query=${encodeURIComponent(query)}`);
+            const imdbPromise = searchImdb(query);
+            const [tmdbRes, imdbTitles] = await Promise.all([tmdbPromise.catch(() => ({ results: [] })), imdbPromise.catch(() => [])]);
+            const tmdbResults = (tmdbRes.results || []).filter(x => x.poster_path && (x.media_type === 'movie' || x.media_type === 'tv'));
+
+            const imdbSet = new Set((imdbTitles || []).map(s => s.toLowerCase()));
+            tmdbResults.sort((a, b) => {
+                const ta = ((a.title || a.name) || '').toLowerCase();
+                const tb = ((b.title || b.name) || '').toLowerCase();
+                const aScore = imdbSet.has(ta) ? 1 : 0;
+                const bScore = imdbSet.has(tb) ? 1 : 0;
+                return bScore - aScore;
+            });
+            return tmdbResults;
+        }
+
+        searchInput.addEventListener('keydown', async (e) => {
+            if (e.key !== 'Enter') return;
+            e.preventDefault();
+            const val = searchInput.value.trim();
+            if (!val) return;
+
+            try {
+                const filtered = await enhancedSearch(val);
+                renderGrid(filtered.slice(0, 30), 'search-results-grid');
+                document.getElementById('results-title').innerText = `Results for "${val}" (${filtered.length})`;
+
+                const exact = filtered.find(item => ((item.title || item.name) || '').toLowerCase() === val.toLowerCase());
+                if (exact) {
+                    try {
+                        const key = 'cinimate_search_history';
+                        let list = JSON.parse(localStorage.getItem(key) || '[]');
+                        list = list.filter(i => i !== val);
+                        list.unshift(val);
+                        if (list.length > 8) list = list.slice(0, 8);
+                        localStorage.setItem(key, JSON.stringify(list));
+                        updateSearchHistoryBadge();
+                    } catch (err) { console.warn('save search history on enter', err); }
+                }
+            } catch (err) {
+                console.error('Enter-search error', err);
+            }
+        });
+
+        window.showSearchTab = async (tab, el) => {
+            if (tab === 'trending') {
+                document.getElementById('tab-trending').style.display = 'block';
+                document.getElementById('tab-results').style.display = 'none';
+                const row = el.parentElement;
+                row.querySelectorAll('.tag').forEach(t => t.classList.remove('active'));
+                el.classList.add('active');
+            }
+        }
+
+        // --- NAV & FILTER ---
+        window.nav = (screenId, el) => {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            document.getElementById(screenId).classList.add('active');
+            document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+            if (el) el.classList.add('active');
+        }
+
+        window.filterHome = async (type) => {
+            document.querySelectorAll('.scroll-row .tag').forEach(t => t.classList.remove('active'));
+            event.target.classList.add('active');
+        }
+
+        // --- API HELPER ---
+        async function api(endpoint) {
+            const sep = endpoint.includes('?') ? '&' : '?';
+            const res = await fetch(`${BASE_URL}${endpoint}${sep}api_key=${API_KEY}&language=${encodeURIComponent(currentLanguage)}`);
+            return await res.json();
+        }
+
+        // --- AVATAR SYSTEM ---
+        const AVATAR_SEEDS = ['Felix', 'Aneka', 'Willow', 'Oliver', 'Luna', 'Leo', 'Mia', 'Max', 'Zoe', 'Kai', 'Asha', 'Ravi', 'Nora', 'Sam', 'Ivy'];
+        const AVATAR_URLS = AVATAR_SEEDS.map(seed => `https://api.dicebear.com/7.x/croodles/svg?seed=${seed}&backgroundColor=b6e3f4,c0aede,d1d4f9`);
+
+        function initAvatarPicker(containerId) {
+            const container = document.getElementById(containerId);
+            if (!container) return;
+            container.innerHTML = AVATAR_URLS.map((url, i) =>
+                `<div class="avatar-option" onclick="selectAvatar(${i}, '${containerId}')">
+            <img src="${url}">
+        </div>`
+            ).join('');
+        }
+
+        function selectAvatar(index, containerId) {
+            const container = document.getElementById(containerId);
+            container.querySelectorAll('.avatar-option').forEach((el, i) => {
+                if (i === index) el.classList.add('selected');
+                else el.classList.remove('selected');
+            });
+            document.getElementById('signup-avatar-index').value = index;
+        }
+
+        // --- ACCOUNT SYSTEM ---
+        const POPULAR_OTTS = ['JioHotstar', 'Netflix', 'Amazon Prime', 'SonyLIV', 'Zee5', 'Aha', 'Sun NXT', 'Apple TV+', 'Hoichoi'];
+        const POPULAR_LANGS = ['English', 'Hindi', 'Telugu', 'Tamil', 'Malayalam', 'Kannada', 'Korean', 'Mandarin', 'Spanish'];
+
+        function initPreferences() {
+            const ottContainer = document.getElementById('ott-prefs');
+            if (ottContainer) {
+                ottContainer.innerHTML = POPULAR_OTTS.map(ott =>
+                    `<div class="pref-chip" onclick="togglePref(this, 'ott')">${ott}</div>`
+                ).join('');
+            }
+
+            const langContainer = document.getElementById('lang-prefs');
+            if (langContainer) {
+                langContainer.innerHTML = POPULAR_LANGS.map(lang =>
+                    `<div class="pref-chip" onclick="togglePref(this, 'lang')">${lang}</div>`
+                ).join('');
+            }
+        }
+
+        window.togglePref = (el, type) => {
+            el.classList.toggle('selected');
+            savePrefs();
+            if (type === 'lang' && el.classList.contains('selected')) {
+                try { openLanguageCategory(el.innerText.trim()); } catch (e) { console.error(e); }
+            }
+        }
+
+        async function openLanguageCategory(langName) {
+            const code = LANG_TO_CODE[langName] || langName.toLowerCase().slice(0, 2);
+            try { nav('genre-view'); } catch (e) { }
+            const titleEl = document.getElementById('genre-title'); if (titleEl) titleEl.innerText = `${langName} — Trending & Upcoming`;
+            const grid = document.getElementById('genre-grid'); if (!grid) return;
+            grid.innerHTML = '<div style="color:#666">Loading...</div>';
+
+            try {
+                const trending = await api(`/discover/movie?with_original_language=${code}&sort_by=popularity.desc&page=1`);
+                const upcomingAll = await api('/movie/upcoming?page=1');
+                const upcoming = (upcomingAll.results || []).filter(m => (m.original_language || '').toLowerCase() === code).slice(0, 12);
+
+                const trendingHtml = (trending.results || []).slice(0, 12).map(m => `
+            <div class="card" onclick="openModal(${m.id}, 'movie')">
+                <img src="${m.poster_path ? IMG_BASE + m.poster_path : 'https://via.placeholder.com/300x450?text=No+Image'}" loading="lazy">
+                <div class="rating-badge">${(m.vote_average || 0).toFixed(1)}</div>
+                <button class="card-trailer-btn" onclick="openTrailerInApp(event, ${m.id}, 'movie')" title="Watch Trailer"><i data-lucide="play" size="14"></i></button>
+            </div>
+        `).join('');
+
+                const upcomingHtml = upcoming.map(m => `
+            <div class="card" onclick="openModal(${m.id}, 'movie')">
+                <img src="${m.poster_path ? IMG_BASE + m.poster_path : 'https://via.placeholder.com/300x450?text=No+Image'}" loading="lazy">
+                <div class="rating-badge">${(m.vote_average || 0).toFixed(1)}</div>
+                <button class="card-trailer-btn" onclick="openTrailerInApp(event, ${m.id}, 'movie')" title="Watch Trailer"><i data-lucide="play" size="14"></i></button>
+            </div>
+        `).join('');
+
+                grid.innerHTML = `
+            <div style="grid-column:1/-1; margin-bottom:12px;"><h3 style=\"margin:0 0 8px 0;color:white;\">Live Trending in ${langName}</h3></div>
+            ${trendingHtml}
+            <div style="grid-column:1/-1; margin:18px 0 8px 0;"><h3 style=\"margin:0 0 8px 0;color:white;\">Upcoming Hype</h3></div>
+            ${upcomingHtml || '<div style="grid-column:1/-1;color:#666;padding:12px;">No upcoming titles in this language.</div>'}
+        `;
+                try { lucide.createIcons(); } catch (e) { }
+            } catch (err) {
+                console.error('Language category load failed', err);
+                grid.innerHTML = '<div style="color:#666">Failed to load. Try again.</div>';
+            }
+        }
+
+        function setAppLanguage(code) {
+            if (!code) return;
+            currentLanguage = code;
+            localStorage.setItem('cinimate_lang', code);
+            showToast(`Language set: ${code}`);
+            try { initData(); } catch (e) { console.error('refresh after language change', e); }
+        }
+
+        function savePrefs() {
+            const otts = Array.from(document.querySelectorAll('#ott-prefs .pref-chip.selected')).map(el => el.innerText);
+            const langs = Array.from(document.querySelectorAll('#lang-prefs .pref-chip.selected')).map(el => el.innerText);
+            const user = JSON.parse(localStorage.getItem('cinimate_user'));
+            if (user) {
+                user.prefs = { otts, langs };
+                localStorage.setItem('cinimate_user', JSON.stringify(user));
+            }
+        }
+
+        function loadPrefs() {
+            const user = JSON.parse(localStorage.getItem('cinimate_user'));
+            if (user && user.prefs) {
+                document.querySelectorAll('#ott-prefs .pref-chip').forEach(chip => {
+                    if (user.prefs.otts.includes(chip.innerText)) chip.classList.add('selected');
+                });
+                document.querySelectorAll('#lang-prefs .pref-chip').forEach(chip => {
+                    if (user.prefs.langs.includes(chip.innerText)) chip.classList.add('selected');
+                });
+            }
+        }
+
+        function openSignupModal() {
+            document.getElementById('signup-modal').classList.add('open');
+            initAvatarPicker('signup-avatars');
+            lucide.createIcons();
+        }
+
+        function closeSignupModal() {
+            document.getElementById('signup-modal').classList.remove('open');
+            document.getElementById('signup-name').value = '';
+            document.getElementById('signup-email').value = '';
+            document.getElementById('signup-password').value = '';
+        }
+
+        window.createAccount = async () => {
+            const name = document.getElementById('signup-name').value.trim();
+            const email = document.getElementById('signup-email').value.trim();
+            const password = document.getElementById('signup-password').value.trim();
+            const avatarIndex = parseInt(document.getElementById('signup-avatar-index').value) || 0;
+
+            if (!name || !email || !password) {
+                showToast('Please fill all fields');
+                return;
+            }
+
+            if (password.length < 6) {
+                showToast('Password must be 6+ characters');
+                return;
+            }
+
+            const user = {
+                name, email, avatarUrl: AVATAR_URLS[avatarIndex],
+                avatarIndex, createdAt: new Date().toISOString(),
+                prefs: { otts: [], langs: [] }
+            };
+            localStorage.setItem('cinimate_user', JSON.stringify(user));
+            localStorage.setItem('cinimate_password', password);
+
+            showToast(`Welcome ${name}! 🎬`);
+            closeSignupModal();
+            renderAccountPage();
+        }
+
+        function loginGuest() {
+            localStorage.removeItem('cinimate_user');
+            showToast('Continuing as guest');
+        }
+
+        window.logout = () => {
+            localStorage.removeItem('cinimate_user');
+            renderAccountPage();
+            showToast('Logged out');
+        }
+
+        function renderAccountPage() {
+            const user = JSON.parse(localStorage.getItem('cinimate_user'));
+            const guestView = document.getElementById('guest-view');
+            const userView = document.getElementById('user-view');
+
+            if (user) {
+                guestView.style.display = 'none';
+                userView.style.display = 'block';
+                document.getElementById('username-display').textContent = user.name;
+                document.getElementById('email-display').textContent = user.email;
+                document.getElementById('avatar-img-display').src = user.avatarUrl || AVATAR_URLS[0];
+
+                initAvatarPicker('avatar-picker');
+                initPreferences();
+                loadPrefs();
+
+                const options = document.getElementById('avatar-picker').querySelectorAll('.avatar-option');
+                options.forEach((opt, i) => {
+                    if (i === user.avatarIndex) opt.classList.add('selected');
+                    else opt.classList.remove('selected');
+
+                    opt.onclick = () => {
+                        user.avatarUrl = AVATAR_URLS[i];
+                        user.avatarIndex = i;
+                        localStorage.setItem('cinimate_user', JSON.stringify(user));
+                        document.getElementById('avatar-img-display').src = user.avatarUrl;
+                        showToast('Persona Updated');
+                        try { if (typeof updateNavAvatar === 'function') updateNavAvatar(); } catch (e) { }
+                    }
+                });
+
+            } else {
+                guestView.style.display = 'block';
+                userView.style.display = 'none';
+            }
+            lucide.createIcons();
+        }
+
+        const originalRenderAccountPage = renderAccountPage;
+        renderAccountPage = function () {
+            originalRenderAccountPage();
+            updateNavAvatar();
+            fetchPreferredLanguageSection();
+            fetchForYouByGenres();
+        }
+
+        if (!document.getElementById('signup-avatar-index')) {
+            const input = document.createElement('input');
+            input.type = 'hidden';
+            input.id = 'signup-avatar-index';
+            input.value = '0';
+            document.getElementById('signup-modal').appendChild(input);
+        }
+
+        // --- INIT NEW CATEGORIES (UPDATED with Global Hype) ---
+        async function initNewCategories() {
+            const horror = await api('/discover/movie?with_genres=27&sort_by=popularity.desc&vote_average.gte=6');
+            renderRow(horror.results.slice(0, 10), 'row-horror', 'movie');
+
+            const romance = await api('/discover/movie?with_genres=10749&sort_by=popularity.desc&vote_average.gte=6');
+            renderRow(romance.results.slice(0, 10), 'row-romance', 'movie');
+
+            const series = await api('/discover/tv?sort_by=popularity.desc');
+            renderRow(series.results.slice(0, 10), 'row-trending-series', 'tv');
+
+            const fantasy = await api('/discover/movie?with_genres=14,878&sort_by=popularity.desc');
+            renderRow(fantasy.results.slice(0, 10), 'row-fantasy', 'movie');
+
+            try {
+                const netflix = await api('/discover/movie?with_watch_providers=8&watch_region=US&sort_by=popularity.desc');
+                renderRow(netflix.results.slice(0, 10), 'row-netflix', 'movie');
+            } catch (e) { /* fallback */ }
+
+            try {
+                const pMovies = await api('/discover/movie?with_watch_providers=119|9&watch_region=US&sort_by=popularity.desc');
+                const pSeries = await api('/discover/tv?with_watch_providers=119|9&watch_region=US&sort_by=popularity.desc');
+                const combined = [
+                    ...pMovies.results.slice(0, 10).map(m => ({ ...m, media_type: 'movie' })),
+                    ...pSeries.results.slice(0, 10).map(m => ({ ...m, media_type: 'tv' }))
+                ];
+                const shuffled = combined.sort(() => 0.5 - Math.random());
+                renderRow(shuffled.slice(0, 15), 'row-prime');
+            } catch (e) { console.error("Prime fetch failed", e); }
+
+            try {
+                const upcoming = await api('/movie/upcoming');
+                const today = new Date();
+                const unreleasedOnly = upcoming.results.filter(m => {
+                    if (!m.release_date) return false;
+                    return new Date(m.release_date) > today;
+                });
+                const hypeSorted = unreleasedOnly.sort((a, b) => b.popularity - a.popularity);
+                renderRow(hypeSorted.slice(0, 10), 'row-upcoming', 'movie');
+            } catch (e) { }
+
+            try {
+                const today = new Date();
+                const prior = new Date(); prior.setDate(today.getDate() - 30);
+                const from = prior.toISOString().slice(0, 10);
+                const to = today.toISOString().slice(0, 10);
+                const newReleases = await api(`/discover/movie?primary_release_date.gte=${from}&primary_release_date.lte=${to}&sort_by=popularity.desc`);
+                renderRow(newReleases.results.slice(0, 10), 'row-newreleases', 'movie');
+            } catch (e) { }
+
+            try {
+                const anticipated = await api('/movie/upcoming');
+                renderRow(anticipated.results.slice(0, 10), 'row-anticipated', 'movie');
+            } catch (e) { }
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            renderAccountPage();
+            document.addEventListener('touchstart', (e) => {
+                const el = e.target.closest && e.target.closest('.btn-action.play');
+                if (el) { e.preventDefault(); playTrailer(); }
+                const shareEl = e.target.closest && e.target.closest('.btn-action');
+                if (shareEl && shareEl.querySelector && shareEl.querySelector('[data-lucide="share-2"]')) {
+                    e.preventDefault(); share();
+                }
+            }, { passive: true });
+
+            document.body.addEventListener('click', (e) => {
+                const a = e.target.closest && e.target.closest('#ott-direct-btn a');
+                if (a) return;
+            });
+        });
+
+        // === ENHANCED ADDITIONS - NEW FEATURES ===
+
+        // Live Search Suggestions
+        let suggestionsTimeout;
+        const searchInputField = document.getElementById('search-input');
+        const suggestionsBox = document.getElementById('search-suggestions');
+
+        if (searchInputField && suggestionsBox) {
+            searchInputField.addEventListener('input', (e) => {
+                const query = e.target.value.trim();
+                clearTimeout(suggestionsTimeout);
+
+                if (query.length > 1) {
+                    suggestionsTimeout = setTimeout(async () => {
+                        await showLiveSearchSuggestions(query);
+                    }, 200);
+                } else {
+                    suggestionsBox.classList.remove('visible');
+                }
+            });
+
+            // Close suggestions when clicking outside
+            document.addEventListener('click', (e) => {
+                if (!searchInputField.contains(e.target) && !suggestionsBox.contains(e.target)) {
+                    suggestionsBox.classList.remove('visible');
+                }
+            });
+        }
+
+        async function showLiveSearchSuggestions(query) {
+            try {
+                const results = await api(`/search/multi?query=${encodeURIComponent(query)}`);
+                const items = (results.results || []).filter(x => x.poster_path && (x.media_type === 'movie' || x.media_type === 'tv')).slice(0, 8);
+
+                if (items.length === 0) {
+                    suggestionsBox.classList.remove('visible');
+                    return;
+                }
+
+                suggestionsBox.innerHTML = items.map(item => {
+                    const poster = item.poster_path ? IMG_BASE + item.poster_path : 'https://via.placeholder.com/50x70?text=?';
+                    const title = item.title || item.name;
+                    const year = (item.release_date || item.first_air_date || '').split('-')[0];
+                    const type = item.media_type === 'tv' ? 'Series' : 'Movie';
+                    const rating = (item.vote_average || 0).toFixed(1);
+
+                    return `
+                        <div class="suggestion-item" onclick="openModal(${item.id}, '${item.media_type}'); document.getElementById('search-suggestions').classList.remove('visible');">
+                            <img src="${poster}" class="suggestion-poster" loading="lazy">
+                            <div class="suggestion-info">
+                                <div class="suggestion-title">${title}</div>
+                                <div class="suggestion-meta">${year} • ${type} • ★ ${rating}</div>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+
+                suggestionsBox.classList.add('visible');
+                lucide.createIcons();
+            } catch (err) {
+                console.error('Suggestions error:', err);
+            }
+        }
+
+        // Streaming Availability API Integration
+        const STREAMING_API_KEY = '5d97504a84mshbdcfb6081de676cp118d5ajsna3758fba7bae';
+        const STREAMING_API_HOST = 'streaming-availability.p.rapidapi.com';
+
+        async function fetchStreamingData(imdbId) {
+            if (!imdbId) return null;
+
+            try {
+                const response = await fetch(`https://${STREAMING_API_HOST}/get?imdb_id=${imdbId}&output_language=en`, {
+                    method: 'GET',
+                    headers: {
+                        'X-RapidAPI-Key': STREAMING_API_KEY,
+                        'X-RapidAPI-Host': STREAMING_API_HOST
+                    }
+                });
+
+                if (!response.ok) return null;
+                const data = await response.json();
+                return data;
+            } catch (error) {
+                console.warn('Streaming API error:', error);
+                return null;
+            }
+        }
+
+        // Enhanced Modal with Streaming Data
+        const originalOpenModal = window.openModal;
+        window.openModal = async function (id, type = 'movie') {
+            // Call original function first
+            await originalOpenModal(id, type);
+
+            // Then enhance with streaming data
+            if (currentMovie && currentMovie.imdb_id) {
+                const streamingData = await fetchStreamingData(currentMovie.imdb_id);
+                if (streamingData) {
+                    enhanceModalWithStreamingData(streamingData);
+                }
+            }
+        };
+
+        function enhanceModalWithStreamingData(data) {
+            if (!data || !data.streamingInfo) return;
+
+            const pContainer = document.getElementById('m-providers');
+            const ottBtnContainer = document.getElementById('ott-direct-btn');
+
+            // Build comprehensive OTT list
+            const allServices = [];
+            const countries = Object.keys(data.streamingInfo);
+
+            // Prioritize US, then other countries
+            const priorityCountry = countries.includes('us') ? 'us' : countries[0];
+            if (priorityCountry && data.streamingInfo[priorityCountry]) {
+                const services = data.streamingInfo[priorityCountry];
+
+                Object.keys(services).forEach(serviceKey => {
+                    const serviceData = services[serviceKey];
+                    if (serviceData && serviceData.length > 0) {
+                        allServices.push({
+                            name: serviceKey,
+                            link: serviceData[0].link || '',
+                            type: serviceData[0].type || 'subscription'
+                        });
+                    }
+                });
+            }
+
+            if (allServices.length > 0) {
+                // Update provider icons with better icons
+                const providerIconsHTML = allServices.map(service => {
+                    const iconUrl = `https://img.icons8.com/color/48/${service.name.toLowerCase().replace(/\s/g, '-')}.png`;
+                    return `<img src="${iconUrl}" class="provider-icon glow-effect" title="${service.name}" onerror="this.src='https://via.placeholder.com/50?text=${service.name.charAt(0)}'">`;
+                }).join('');
+
+                pContainer.innerHTML = providerIconsHTML;
+
+                // Add deep link button
+                if (allServices[0].link) {
+                    ottBtnContainer.innerHTML = `
+                        <a href="${allServices[0].link}" target="_blank" style="text-decoration:none; width:100%; margin-top:20px; display:block;">
+                            <button class="ott-deep-link-btn">
+                                <i data-lucide="external-link"></i>
+                                Watch Now on ${allServices[0].name}
+                            </button>
+                        </a>
+                    `;
+                    lucide.createIcons();
+                }
+            }
+        }
+
+        // Enhanced Comparison Modal with Better Metrics
+        const originalRenderComparison = window.renderComparison || renderComparison;
+
+        function renderComparison() {
+            // Call original if exists
+            if (typeof originalRenderComparison === 'function' && originalRenderComparison !== renderComparison) {
+                originalRenderComparison();
+                return;
+            }
+
+            // Update Slots Visuals
+            updateCompSlot(1, compState.slot1);
+            updateCompSlot(2, compState.slot2);
+
+            // Update Data Table
+            const dataContainer = document.getElementById('comp-data');
+            if (!compState.slot1 || !compState.slot2) {
+                dataContainer.innerHTML = '<div style="text-align:center; color:#666; padding:20px;">Select two titles to compare stats</div>';
+                return;
+            }
+
+            const s1 = compState.slot1;
+            const s2 = compState.slot2;
+
+            // Comparison Logic Helpers
+            const getYear = (d) => (d ? d.split('-')[0] : 'N/A');
+            const getRuntime = (m) => (compState.type === 'movie' ? (m.runtime ? m.runtime + ' min' : 'N/A') : (m.number_of_episodes ? m.number_of_episodes + ' Eps' : 'N/A'));
+            const getLang = (m) => getLangName(m.original_language);
+
+            // Winner highlighting & Percentages
+            const score1 = s1.vote_average || 0;
+            const score2 = s2.vote_average || 0;
+            const pop1 = s1.popularity || 0;
+            const pop2 = s2.popularity || 0;
+
+            // Helper for generating enhanced progress bar HTML
+            const renderEnhancedBar = (val, max) => `
+                <div class="metric-bar-wrapper">
+                    <div class="metric-bar" style="width: ${(Math.min(val, max) / max) * 100}%;"></div>
+                </div>
+            `;
+
+            // Helper for cast stack
+            const renderCastStack = (cast) => {
+                if (!cast || !cast.length) return '-';
+                return `
+                    <div class="comp-cast-stack">
+                        ${cast.slice(0, 3).map(c => `
+                            <img class="comp-cast-face" src="${c.profile_path ? IMG_BASE + c.profile_path : `https://ui-avatars.com/api/?name=${encodeURIComponent(c.name)}&background=333&color=fff`}" />
+                        `).join('')}
+                    </div>
+                `;
+            }
+
+            // CineMate Choice Logic (Enhanced)
+            let points1 = 0, points2 = 0;
+            if (score1 > score2) points1 += 2; else if (score2 > score1) points2 += 2;
+            if (pop1 > pop2) points1++; else if (pop2 > pop1) points2++;
+
+            // Newer?
+            const y1 = parseInt(getYear(s1.release_date || s1.first_air_date)) || 0;
+            const y2 = parseInt(getYear(s2.release_date || s2.first_air_date)) || 0;
+            if (y1 > y2) points1 += 0.5; else if (y2 > y1) points2 += 0.5;
+
+            const winner = points1 > points2 ? s1 : (points2 > points1 ? s2 : null);
+            let choiceText = "Both titles are excellent choices!";
+            let choiceEmoji = "🤝";
+
+            if (winner) {
+                const winnerTitle = winner.title || winner.name;
+                choiceText = `Based on ratings, popularity, and trending metrics, <b style="color:var(--primary)">${winnerTitle}</b> is the CineMate Choice. `;
+                choiceEmoji = "🏆";
+
+                if (Math.abs(score1 - score2) < 0.5) {
+                    choiceText += "However, it's a very close call in terms of quality!";
+                } else {
+                    choiceText += `It leads with a ${Math.abs(points1 - points2).toFixed(1)}-point advantage.`;
+                }
+            }
+
+            // Render enhanced comparison table
+            dataContainer.innerHTML = `
+                <div class="comp-row">
+                    <div class="comp-val-1 ${score1 >= score2 ? 'winner' : ''}">
+                        <div class="comp-metric-enhanced">
+                            <div>${score1.toFixed(1)} <i data-lucide="star" size="12" fill="currentColor"></i></div>
+                            ${renderEnhancedBar(score1, 10)}
+                        </div>
+                    </div>
+                    <div class="comp-label">Rating</div>
+                    <div class="comp-val-2 ${score2 >= score1 ? 'winner' : ''}">
+                        <div class="comp-metric-enhanced">
+                            <div>${score2.toFixed(1)} <i data-lucide="star" size="12" fill="currentColor"></i></div>
+                            ${renderEnhancedBar(score2, 10)}
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="comp-row">
+                    <div class="comp-val-1">${getYear(s1.release_date || s1.first_air_date)}</div>
+                    <div class="comp-label">Year</div>
+                    <div class="comp-val-2">${getYear(s2.release_date || s2.first_air_date)}</div>
+                </div>
+                
+                <div class="comp-row">
+                    <div class="comp-val-1">${getRuntime(s1)}</div>
+                    <div class="comp-label">${compState.type === 'movie' ? 'Length' : 'Episodes'}</div>
+                    <div class="comp-val-2">${getRuntime(s2)}</div>
+                </div>
+                
+                <div class="comp-row">
+                    <div class="comp-val-1">${getLang(s1)}</div>
+                    <div class="comp-label">Language</div>
+                    <div class="comp-val-2">${getLang(s2)}</div>
+                </div>
+                
+                <div class="comp-row">
+                    <div class="comp-val-1 ${pop1 >= pop2 ? 'winner' : ''}">
+                        <div class="comp-metric-enhanced">
+                            <div>${Math.round(pop1)} <span class="trending-fire">🔥</span></div>
+                            ${renderEnhancedBar(pop1, Math.max(pop1, pop2, 100))}
+                        </div>
+                    </div>
+                    <div class="comp-label">Trending</div>
+                    <div class="comp-val-2 ${pop2 >= pop1 ? 'winner' : ''}">
+                        <div class="comp-metric-enhanced">
+                            <div>${Math.round(pop2)} <span class="trending-fire">🔥</span></div>
+                            ${renderEnhancedBar(pop2, Math.max(pop1, pop2, 100))}
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="comp-row">
+                    <div class="comp-val-1" style="font-size:0.8rem;">
+                        ${s1.genres.slice(0, 2).map(g => `<span class="genre-chip-comp">${g.name}</span>`).join(' ')}
+                    </div>
+                    <div class="comp-label">Genres</div>
+                    <div class="comp-val-2" style="font-size:0.8rem;">
+                        ${s2.genres.slice(0, 2).map(g => `<span class="genre-chip-comp">${g.name}</span>`).join(' ')}
+                    </div>
+                </div>
+                
+                <div class="comp-row">
+                    <div class="comp-val-1">${renderCastStack(s1.credits?.cast)}</div>
+                    <div class="comp-label">Cast</div>
+                    <div class="comp-val-2">${renderCastStack(s2.credits?.cast)}</div>
+                </div>
+                
+                <div class="comp-row" style="border:none; align-items:flex-start;">
+                    <div class="comp-val-1" style="font-size:0.75rem; color:#888; text-align:left;">${(s1.overview || '').slice(0, 80)}...</div>
+                    <div class="comp-label"></div>
+                    <div class="comp-val-2" style="font-size:0.75rem; color:#888; text-align:right;">${(s2.overview || '').slice(0, 80)}...</div>
+                </div>
+                
+                <!-- ENHANCED CINEMATE CHOICE -->
+                <div class="cinemate-choice-box">
+                    <div class="choice-title">${choiceEmoji} <i data-lucide="sparkles"></i> CineMate Choice</div>
+                    <div class="choice-text">${choiceText}</div>
+                </div>
+            `;
+
+            lucide.createIcons();
+        }
+
+        // Enhanced Season Ratings Display
+        function enhanceSeasonRatings() {
+            const seasonsGrid = document.getElementById('m-seasons-grid');
+            if (seasonsGrid) {
+                const seasonCards = seasonsGrid.querySelectorAll('.season-card');
+                seasonCards.forEach(card => {
+                    const ratingText = card.textContent.match(/★\s*([\d.]+)/);
+                    if (ratingText && ratingText[1]) {
+                        const rating = parseFloat(ratingText[1]);
+                        const ratingPercent = (rating / 10) * 100;
+
+                        const barHTML = `
+                            <div class="season-rating-bar">
+                                <div class="season-rating-fill" style="width: ${ratingPercent}%;"></div>
+                            </div>
+                        `;
+
+                        const infoDiv = card.querySelector('.season-info');
+                        if (infoDiv && !infoDiv.querySelector('.season-rating-bar')) {
+                            infoDiv.insertAdjacentHTML('beforeend', barHTML);
+                        }
+                    }
+                });
+            }
+        }
+
+        // Auto-enhance when modal opens
+        const modalObserver = new MutationObserver((mutations) => {
+            mutations.forEach((mutation) => {
+                if (mutation.target.id === 'modal' && mutation.target.classList.contains('open')) {
+                    setTimeout(enhanceSeasonRatings, 300);
+                }
+            });
+        });
+
+        const modalElement = document.getElementById('modal');
+        if (modalElement) {
+            modalObserver.observe(modalElement, { attributes: true, attributeFilter: ['class'] });
+        }
+
+        console.log('✨ CiniMate Enhanced - All new features loaded successfully!');
+
+        // === PHASE 2 ENHANCEMENTS ===
+
+        // Movie-Style Character Avatars (replacing generic ones)
+        const MOVIE_CHARACTER_AVATARS = [
+            'https://i.pravatar.cc/150?img=1', // Placeholder for movie character style
+            'https://api.dicebear.com/7.x/avataaars/svg?seed=MovieHero1&backgroundColor=b6e3f4',
+            'https://api.dicebear.com/7.x/avataaars/svg?seed=ActionStar&backgroundColor=c0aede',
+            'https://api.dicebear.com/7.x/avataaars/svg?seed=ComedyQueen&backgroundColor=d1d4f9',
+            'https://api.dicebear.com/7.x/avataaars/svg?seed=ThrillerKing&backgroundColor=ffd93d',
+            'https://api.dicebear.com/7.x/avataaars/svg?seed=SciFiWizard&backgroundColor=6bcb77',
+            'https://api.dicebear.com/7.x/avataaars/svg?seed=RomanceHeart&backgroundColor=ff6b6b',
+            'https://api.dicebear.com/7.x/avataaars/svg?seed=HorrorMaster&backgroundColor=4d4d4d',
+            'https://api.dicebear.com/7.x/avataaars/svg?seed=AnimeLegend&backgroundColor=4ecdc4',
+            'https://api.dicebear.com/7.x/avataaars/svg?seed=DramaGuru&backgroundColor=a855f7',
+            'https://api.dicebear.com/7.x/lorelei/svg?seed=CinematicPro&backgroundColor=f472b6',
+            'https://api.dicebear.com/7.x/lorelei/svg?seed=FilmBuff&backgroundColor=fb923c',
+            'https://api.dicebear.com/7.x/notionists/svg?seed=DirectorVibe&backgroundColor=a3e635',
+            'https://api.dicebear.com/7.x/notionists/svg?seed=CriticEye&backgroundColor=22d3ee',
+            'https://api.dicebear.com/7.x/personas/svg?seed=MovieNight&backgroundColor=818cf8'
+        ];
+
+        // Override avatar picker with movie-style characters
+        const originalInitAvatarPicker = window.initAvatarPicker || initAvatarPicker;
+        window.initAvatarPicker = function (containerId) {
+            const container = document.getElementById(containerId);
+            if (!container) return;
+
+            container.className = 'avatar-grid-v2';
+            container.innerHTML = MOVIE_CHARACTER_AVATARS.map((url, i) =>
+                `<div class="avatar-character" onclick="selectMovieAvatar(${i}, '${containerId}')">
+                    <img src="${url}" onerror="this.src='https://via.placeholder.com/65?text=${i + 1}'">
+                </div>`
+            ).join('');
+        };
+
+        window.selectMovieAvatar = function (index, containerId) {
+            const container = document.getElementById(containerId);
+            container.querySelectorAll('.avatar-character').forEach((el, i) => {
+                if (i === index) el.classList.add('selected');
+                else el.classList.remove('selected');
+            });
+            const hiddenInput = document.getElementById('signup-avatar-index');
+            if (hiddenInput) hiddenInput.value = index;
+
+            // Update user avatar if already logged in
+            const user = JSON.parse(localStorage.getItem('cinimate_user'));
+            if (user && containerId === 'avatar-picker') {
+                user.avatarUrl = MOVIE_CHARACTER_AVATARS[index];
+                user.avatarIndex = index;
+                localStorage.setItem('cinimate_user', JSON.stringify(user));
+                const avatarDisplay = document.getElementById('avatar-img-display');
+                if (avatarDisplay) avatarDisplay.src = user.avatarUrl;
+                showToast('Avatar Updated!');
+                updateNavAvatar();
+            }
+        };
+
+        // Override AVATAR_URLS with movie character avatars
+        window.AVATAR_URLS = MOVIE_CHARACTER_AVATARS;
+
+        // Season-Episode Review UI Functions
+        let currentReviewSeason = 1;
+        let episodeRatingsCache = {};
+
+        async function fetchEpisodeRatings(tmdbId, seasonNumber) {
+            const cacheKey = `${tmdbId}-${seasonNumber}`;
+            if (episodeRatingsCache[cacheKey]) return episodeRatingsCache[cacheKey];
+
+            try {
+                const data = await api(`/tv/${tmdbId}/season/${seasonNumber}`);
+                if (data && data.episodes) {
+                    const ratings = data.episodes.map(ep => ({
+                        number: ep.episode_number,
+                        rating: ep.vote_average || 0,
+                        name: ep.name
+                    }));
+                    episodeRatingsCache[cacheKey] = ratings;
+                    return ratings;
+                }
+            } catch (e) {
+                console.warn('Episode ratings fetch failed:', e);
+            }
+            return [];
+        }
+
+        function getRatingClass(rating) {
+            if (rating >= 8.5) return 'rating-excellent';
+            if (rating >= 7) return 'rating-good';
+            if (rating >= 5.5) return 'rating-average';
+            if (rating >= 4) return 'rating-below';
+            return 'rating-poor';
+        }
+
+        async function renderEpisodeReviewUI(tmdbId, seasons) {
+            const container = document.getElementById('season-episode-review-container');
+            const tabsContainer = document.getElementById('episode-season-tabs');
+            const gridContainer = document.getElementById('episode-ratings-grid');
+            const avgScore = document.getElementById('season-avg-score');
+
+            if (!container || !seasons || seasons.length === 0) {
+                if (container) container.style.display = 'none';
+                return;
+            }
+
+            // Filter out specials (season 0)
+            const validSeasons = seasons.filter(s => s.season_number > 0);
+            if (validSeasons.length === 0) {
+                container.style.display = 'none';
+                return;
+            }
+
+            container.style.display = 'block';
+
+            // Render season tabs
+            tabsContainer.innerHTML = validSeasons.map((s, i) => `
+                <div class="season-tab ${i === 0 ? 'active' : ''}" 
+                     onclick="switchEpisodeSeason(${tmdbId}, ${s.season_number}, this)">
+                    S${s.season_number}
+                </div>
+            `).join('');
+
+            // Load first season's episodes
+            await loadEpisodeRatings(tmdbId, validSeasons[0].season_number, gridContainer, avgScore);
+            lucide.createIcons();
+        }
+
+        window.switchEpisodeSeason = async function (tmdbId, seasonNumber, tabElement) {
+            // Update active tab
+            document.querySelectorAll('#episode-season-tabs .season-tab').forEach(t => t.classList.remove('active'));
+            tabElement.classList.add('active');
+
+            const gridContainer = document.getElementById('episode-ratings-grid');
+            const avgScore = document.getElementById('season-avg-score');
+
+            gridContainer.innerHTML = '<div class="loading-shimmer" style="height:100px;border-radius:10px;"></div>';
+            await loadEpisodeRatings(tmdbId, seasonNumber, gridContainer, avgScore);
+        };
+
+        async function loadEpisodeRatings(tmdbId, seasonNumber, gridContainer, avgScoreElement) {
+            const episodes = await fetchEpisodeRatings(tmdbId, seasonNumber);
+
+            if (episodes.length === 0) {
+                gridContainer.innerHTML = '<div style="color:#666;padding:20px;text-align:center;">No episode data available</div>';
+                avgScoreElement.textContent = '-';
+                return;
+            }
+
+            // Calculate average
+            const validRatings = episodes.filter(e => e.rating > 0);
+            const avg = validRatings.length > 0
+                ? (validRatings.reduce((sum, e) => sum + e.rating, 0) / validRatings.length).toFixed(1)
+                : '-';
+
+            avgScoreElement.textContent = avg;
+
+            // Render episode blocks
+            gridContainer.innerHTML = episodes.map(ep => `
+                <div class="episode-rating-block ${getRatingClass(ep.rating)}" 
+                     title="Ep ${ep.number}: ${ep.name} (${ep.rating.toFixed(1)})">
+                    ${ep.rating > 0 ? ep.rating.toFixed(1) : '?'}
+                </div>
+            `).join('');
+        }
+
+        // Calculate Combined OTT + IMDb Rating
+        function calculateCombinedRating(tmdbRating, imdbRating, ottRating) {
+            const weights = { tmdb: 0.3, imdb: 0.5, ott: 0.2 };
+            let total = 0;
+            let weightSum = 0;
+
+            if (tmdbRating && tmdbRating > 0) {
+                total += tmdbRating * weights.tmdb;
+                weightSum += weights.tmdb;
+            }
+            if (imdbRating && imdbRating > 0) {
+                total += imdbRating * weights.imdb;
+                weightSum += weights.imdb;
+            }
+            if (ottRating && ottRating > 0) {
+                total += ottRating * weights.ott;
+                weightSum += weights.ott;
+            }
+
+            return weightSum > 0 ? (total / weightSum).toFixed(1) : null;
+        }
+
+        // Calculate Hype Score for Upcoming Movies
+        function calculateHypeScore(movie) {
+            let hype = 0;
+
+            // Popularity factor (0-50 points)
+            hype += Math.min(50, (movie.popularity || 0) / 20);
+
+            // Vote count factor (0-25 points)
+            hype += Math.min(25, (movie.vote_count || 0) / 100);
+
+            // Recency factor (0-25 points) - closer release = more hype
+            if (movie.release_date || movie.first_air_date) {
+                const releaseDate = new Date(movie.release_date || movie.first_air_date);
+                const today = new Date();
+                const daysUntilRelease = Math.ceil((releaseDate - today) / (1000 * 60 * 60 * 24));
+                if (daysUntilRelease > 0 && daysUntilRelease < 180) {
+                    hype += 25 * (1 - daysUntilRelease / 180);
+                }
+            }
+
+            return Math.min(100, Math.round(hype));
+        }
+
+        // Enhanced Upcoming Movies Rendering with Hype Bars
+        const originalRenderRow = window.renderRow || renderRow;
+        window.renderRow = function (items, elId, type) {
+            const el = document.getElementById(elId);
+            if (!el) return;
+
+            // Use original for upcoming with hype enhancements
+            if (elId === 'row-upcoming') {
+                el.innerHTML = items.map(m => {
+                    const release = m.release_date || m.first_air_date || 'TBA';
+                    const poster = m.backdrop_path ? IMG_BASE + m.backdrop_path : (m.poster_path ? IMG_BASE + m.poster_path : 'https://via.placeholder.com/300x169');
+                    const hypeScore = calculateHypeScore(m);
+
+                    return `
+                        <div class="card-hype card-with-hype" onclick="openModal(${m.id}, '${type || m.media_type || 'movie'}')">
+                            <img src="${poster}" loading="lazy">
+                            <div class="hype-badge"><i data-lucide="flame" size="10"></i> ${hypeScore}%</div>
+                            <div class="hype-overlay">
+                                <div class="hype-title">${m.title || m.name}</div>
+                                <div class="hype-date">${release}</div>
+                            </div>
+                            <div class="hype-intensity-bar">
+                                <div class="hype-intensity-fill" style="width: ${hypeScore}%;"></div>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+                lucide.createIcons();
+                return;
+            }
+
+            // Call original for other rows
+            originalRenderRow(items, elId, type);
+        };
+
+        // Trailer Quality & Audio Language Handlers
+        const qualitySelect = document.getElementById('tp-quality-select');
+        const audioSelect = document.getElementById('tp-audio-select');
+
+        if (qualitySelect) {
+            qualitySelect.addEventListener('change', (e) => {
+                showToast(`Quality set to ${e.target.value}`);
+                // Quality would be applied to video source if available
+            });
+        }
+
+        if (audioSelect) {
+            audioSelect.addEventListener('change', (e) => {
+                showToast(`Audio language changed to ${e.target.options[e.target.selectedIndex].text}`);
+            });
+        }
+
+        // Function to populate audio languages from API data
+        function populateAudioLanguages(languages) {
+            const audioSelect = document.getElementById('tp-audio-select');
+            if (!audioSelect || !languages) return;
+
+            audioSelect.innerHTML = '<option value="original">Original</option>';
+            languages.forEach(lang => {
+                const option = document.createElement('option');
+                option.value = lang.iso_639_1 || lang;
+                option.textContent = lang.english_name || lang.name || lang;
+                audioSelect.appendChild(option);
+            });
+        }
+
+        // Enhanced Modal Observer to trigger episode review UI
+        const enhancedModalObserver = new MutationObserver((mutations) => {
+            mutations.forEach((mutation) => {
+                if (mutation.target.id === 'modal' && mutation.target.classList.contains('open')) {
+                    setTimeout(() => {
+                        enhanceSeasonRatings();
+
+                        // Trigger episode review UI for TV shows
+                        if (currentMovie && currentMovie.media_type === 'tv' && currentMovie.seasons) {
+                            renderEpisodeReviewUI(currentMovie.id, currentMovie.seasons);
+                        }
+
+                        // Populate audio languages if available
+                        if (currentMovie && currentMovie.spoken_languages) {
+                            populateAudioLanguages(currentMovie.spoken_languages);
+                        }
+                    }, 350);
+                }
+            });
+        });
+
+        // Re-observe with enhanced observer
+        if (modalElement) {
+            enhancedModalObserver.observe(modalElement, { attributes: true, attributeFilter: ['class'] });
+        }
+
+        // Fetch 6+ More High-Hype Upcoming Movies/Series
+        async function fetchMoreUpcomingHype() {
+            try {
+                // Fetch multiple pages for more variety
+                const [upcoming1, upcoming2, trendingTV] = await Promise.all([
+                    api('/movie/upcoming?page=1'),
+                    api('/movie/upcoming?page=2'),
+                    api('/trending/tv/week')
+                ]);
+
+                const today = new Date();
+                const allUpcoming = [
+                    ...(upcoming1.results || []).filter(m => {
+                        if (!m.release_date) return false;
+                        return new Date(m.release_date) > today;
+                    }).map(m => ({ ...m, media_type: 'movie' })),
+                    ...(upcoming2.results || []).filter(m => {
+                        if (!m.release_date) return false;
+                        return new Date(m.release_date) > today;
+                    }).map(m => ({ ...m, media_type: 'movie' })),
+                    ...(trendingTV.results || []).slice(0, 5).map(m => ({ ...m, media_type: 'tv' }))
+                ];
+
+                // Sort by hype score
+                const sortedByHype = allUpcoming.sort((a, b) => calculateHypeScore(b) - calculateHypeScore(a));
+
+                // Return top 15 most hyped
+                return sortedByHype.slice(0, 15);
+            } catch (e) {
+                console.error('fetchMoreUpcomingHype error:', e);
+                return [];
+            }
+        }
+
+        // Initialize more upcoming on load
+        (async function initMoreUpcoming() {
+            const moreUpcoming = await fetchMoreUpcomingHype();
+            if (moreUpcoming.length > 0) {
+                renderRow(moreUpcoming, 'row-upcoming');
+            }
+        })();
+
+        // Enhanced Comparison Modal with Deeper Details
+        window.renderComparisonEnhanced = function () {
+            if (!compState.slot1 || !compState.slot2) return;
+
+            const s1 = compState.slot1;
+            const s2 = compState.slot2;
+
+            // Get enrichment data if available
+            const e1 = enrichmentCache.get(s1.imdb_id) || {};
+            const e2 = enrichmentCache.get(s2.imdb_id) || {};
+
+            // Calculate combined scores
+            const combined1 = calculateCombinedRating(s1.vote_average, e1.rating, null) || s1.vote_average?.toFixed(1) || '-';
+            const combined2 = calculateCombinedRating(s2.vote_average, e2.rating, null) || s2.vote_average?.toFixed(1) || '-';
+
+            // Get director/writer from enrichment
+            const director1 = e1.short?.director?.map(d => d.name).join(', ') || 'N/A';
+            const director2 = e2.short?.director?.map(d => d.name).join(', ') || 'N/A';
+
+            const writer1 = e1.top?.plot?.writers?.map(w => w.name).join(', ') || 'N/A';
+            const writer2 = e2.top?.plot?.writers?.map(w => w.name).join(', ') || 'N/A';
+
+            // Hype scores
+            const hype1 = calculateHypeScore(s1);
+            const hype2 = calculateHypeScore(s2);
+
+            // Runtime / Episodes
+            const getInfo = (m) => compState.type === 'movie'
+                ? (m.runtime ? m.runtime + ' min' : 'N/A')
+                : (m.number_of_episodes ? m.number_of_episodes + ' Episodes' : 'N/A');
+
+            // Cast display helper
+            const getCastImages = (credits) => {
+                if (!credits?.cast?.length) return '<span style="color:#666">N/A</span>';
+                return credits.cast.slice(0, 4).map(c => `
+                    <img class="comp-cast-img" 
+                         src="${c.profile_path ? IMG_BASE + c.profile_path : `https://ui-avatars.com/api/?name=${encodeURIComponent(c.name)}&background=333&color=fff`}"
+                         title="${c.name}"
+                         onerror="this.src='https://ui-avatars.com/api/?name=${encodeURIComponent(c.name)}&background=333&color=fff'">
+                `).join('');
+            };
+
+            // Winner logic
+            const score1 = parseFloat(combined1) || 0;
+            const score2 = parseFloat(combined2) || 0;
+            let points1 = 0, points2 = 0;
+
+            if (score1 > score2) points1 += 3; else if (score2 > score1) points2 += 3;
+            if (hype1 > hype2) points1 += 2; else if (hype2 > hype1) points2 += 2;
+            if ((s1.popularity || 0) > (s2.popularity || 0)) points1++; else if ((s2.popularity || 0) > (s1.popularity || 0)) points2++;
+
+            const winner = points1 > points2 ? s1 : (points2 > points1 ? s2 : null);
+
+            const dataContainer = document.getElementById('comp-data');
+            dataContainer.innerHTML = `
+                <!-- Combined Rating -->
+                <div class="comp-detail-row comp-row-animated">
+                    <div class="comp-detail-icon"><i data-lucide="star" size="16"></i></div>
+                    <div class="comp-detail-label">Combined Score <span class="accuracy-badge high">IMDb+OTT</span></div>
+                    <div class="comp-detail-val-1 ${score1 >= score2 ? 'winner' : ''}">${combined1}</div>
+                    <div class="comp-detail-val-2 ${score2 >= score1 ? 'winner' : ''}">${combined2}</div>
+                </div>
+                
+                <!-- Hype Score -->
+                <div class="comp-detail-row comp-row-animated">
+                    <div class="comp-detail-icon"><i data-lucide="flame" size="16"></i></div>
+                    <div class="comp-detail-label">Hype Score</div>
+                    <div class="comp-detail-val-1 ${hype1 >= hype2 ? 'winner' : ''}">${hype1}%</div>
+                    <div class="comp-detail-val-2 ${hype2 >= hype1 ? 'winner' : ''}">${hype2}%</div>
+                </div>
+                
+                <!-- Runtime/Episodes -->
+                <div class="comp-detail-row comp-row-animated">
+                    <div class="comp-detail-icon"><i data-lucide="clock" size="16"></i></div>
+                    <div class="comp-detail-label">${compState.type === 'movie' ? 'Runtime' : 'Episodes'}</div>
+                    <div class="comp-detail-val-1">${getInfo(s1)}</div>
+                    <div class="comp-detail-val-2">${getInfo(s2)}</div>
+                </div>
+                
+                <!-- Language -->
+                <div class="comp-detail-row comp-row-animated">
+                    <div class="comp-detail-icon"><i data-lucide="globe" size="16"></i></div>
+                    <div class="comp-detail-label">Language</div>
+                    <div class="comp-detail-val-1">${getLangName(s1.original_language)}</div>
+                    <div class="comp-detail-val-2">${getLangName(s2.original_language)}</div>
+                </div>
+                
+                <!-- Director -->
+                <div class="comp-detail-row comp-row-animated">
+                    <div class="comp-detail-icon"><i data-lucide="clapperboard" size="16"></i></div>
+                    <div class="comp-detail-label">Director</div>
+                    <div class="comp-detail-val-1" style="font-size:0.75rem;">${director1}</div>
+                    <div class="comp-detail-val-2" style="font-size:0.75rem;">${director2}</div>
+                </div>
+                
+                <!-- Trending -->
+                <div class="comp-detail-row comp-row-animated">
+                    <div class="comp-detail-icon"><i data-lucide="trending-up" size="16"></i></div>
+                    <div class="comp-detail-label">Trending Score</div>
+                    <div class="comp-detail-val-1 ${(s1.popularity || 0) >= (s2.popularity || 0) ? 'winner' : ''}">${Math.round(s1.popularity || 0)}</div>
+                    <div class="comp-detail-val-2 ${(s2.popularity || 0) >= (s1.popularity || 0) ? 'winner' : ''}">${Math.round(s2.popularity || 0)}</div>
+                </div>
+                
+                <!-- Cast -->
+                <div class="comp-detail-row comp-row-animated">
+                    <div class="comp-detail-icon"><i data-lucide="users" size="16"></i></div>
+                    <div class="comp-detail-label">Cast</div>
+                    <div class="comp-detail-val-1"><div class="comp-cast-row">${getCastImages(s1.credits)}</div></div>
+                    <div class="comp-detail-val-2"><div class="comp-cast-row">${getCastImages(s2.credits)}</div></div>
+                </div>
+                
+                <!-- CineMate Choice -->
+                <div class="cinemate-choice-box" style="margin-top:25px;">
+                    <div class="choice-title">🏆 <i data-lucide="sparkles"></i> CineMate Choice</div>
+                    <div class="choice-text">
+                        ${winner
+                    ? `Based on combined ratings, hype, and trending data, <b style="color:var(--primary)">${winner.title || winner.name}</b> is the recommended choice with a ${Math.abs(points1 - points2)}-point advantage.`
+                    : 'Both titles are equally matched! Choose based on your personal preference.'}
+                    </div>
+                </div>
+            `;
+
+            lucide.createIcons();
+        };
+
+        // Override renderComparison to use enhanced version
+        const oldRenderComp = renderComparison;
+        renderComparison = function () {
+            updateCompSlot(1, compState.slot1);
+            updateCompSlot(2, compState.slot2);
+
+            if (compState.slot1 && compState.slot2) {
+                renderComparisonEnhanced();
+            } else {
+                document.getElementById('comp-data').innerHTML = '<div style="text-align:center; color:#666; padding:20px;">Select two titles to compare</div>';
+            }
+        };
+
+        // --- Comparison Badge & UI Cleanup (non-invasive) ---
+        (function () {
+            const STORAGE_KEY = 'cinimate_comp_counts';
+            const LAST_SIG = 'cinimate_last_comp_sig';
+
+            function loadCounts() {
+                try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {}; } catch (e) { return {}; }
+            }
+            function saveCounts(c) { localStorage.setItem(STORAGE_KEY, JSON.stringify(c)); }
+
+            let counts = loadCounts();
+            let lastSig = localStorage.getItem(LAST_SIG) || null;
+
+            function signatureForCurrent() {
+                if (!compState.slot1 || !compState.slot2) return null;
+                const a = compState.slot1.id; const b = compState.slot2.id;
+                return a && b ? `${Math.min(a, b)}_${Math.max(a, b)}` : null;
+            }
+
+            function incrementIfNewComparison() {
+                const sig = signatureForCurrent();
+                if (!sig) return;
+                if (sig === lastSig) return; // already counted
+                lastSig = sig;
+                localStorage.setItem(LAST_SIG, lastSig);
+
+                const ids = [compState.slot1.id, compState.slot2.id];
+                ids.forEach(id => {
+                    if (!id) return;
+                    counts[id] = (counts[id] || 0) + 1;
+                });
+                saveCounts(counts);
+                updateCompBadges();
+            }
+
+            function ensureBadgeInSlot(slotEl, tmdbId) {
+                if (!slotEl) return;
+                let badge = slotEl.querySelector('.comp-badge');
+                const count = counts[tmdbId] || 0;
+                if (!badge) {
+                    badge = document.createElement('div');
+                    badge.className = 'comp-badge';
+                    badge.setAttribute('aria-hidden', 'true');
+                    slotEl.appendChild(badge);
+                }
+                badge.textContent = count;
+                badge.classList.toggle('show', count >= 2);
+                badge.classList.toggle('high', count >= 5);
+            }
+
+            function updateCompBadges() {
+                const s1El = document.getElementById('comp-slot-1');
+                const s2El = document.getElementById('comp-slot-2');
+                if (compState.slot1) ensureBadgeInSlot(s1El, compState.slot1.id);
+                if (compState.slot2) ensureBadgeInSlot(s2El, compState.slot2.id);
+            }
+
+            // Remove visible IMDb text and trophy emoji (text-only) inside comparison area
+            function stripUiText(node) {
+                const walker = document.createTreeWalker(node, NodeFilter.SHOW_TEXT, null, false);
+                const rem = [];
+                while (walker.nextNode()) {
+                    const tn = walker.currentNode;
+                    if (!tn || !tn.nodeValue) continue;
+                    const original = tn.nodeValue;
+                    const cleaned = original.replace(/IMDb/gi, '').replace(/🏆/g, '').trim();
+                    if (cleaned !== original) {
+                        // If the text node becomes empty, remove it; else replace its value
+                        if (cleaned === '') rem.push(tn);
+                        else tn.nodeValue = cleaned + ' ';
+                    }
+                }
+                rem.forEach(n => n.parentNode && n.parentNode.removeChild(n));
+            }
+
+            // Observe comp-data for renders to increment counts and cleanup text
+            const compDataEl = document.getElementById('comp-data');
+            if (compDataEl) {
+                const obs = new MutationObserver((mutations) => {
+                    // small delay to allow render flow
+                    setTimeout(() => {
+                        // If both slots are selected, treat as a completed comparison
+                        if (compState.slot1 && compState.slot2) incrementIfNewComparison();
+                        // Update badges regardless
+                        updateCompBadges();
+                        // Remove IMDb / trophy text nodes inside comp-data
+                        stripUiText(compDataEl);
+                    }, 60);
+                });
+                obs.observe(compDataEl, { childList: true, subtree: true, characterData: true });
+            }
+
+            // Also update badges when page loads or slots change externally
+            document.addEventListener('DOMContentLoaded', updateCompBadges);
+            // Expose for debugging (non-required)
+            window.__cinimate_comp_counts = counts;
+        })();
+
+        // --- HELPER: Create Card Element ---
+        function createCard(m) {
+            const mediaType = m.media_type || 'movie';
+            const poster = m.poster_path ? IMG_BASE + m.poster_path : 'https://via.placeholder.com/300x450?text=No+Image';
+            const div = document.createElement('div');
+            div.className = 'card';
+            // Support animations
+            div.style.opacity = '0';
+            div.style.animation = 'fadeInUp 0.5s ease forwards';
+
+            div.onclick = () => openModal(m.id, mediaType);
+
+            div.innerHTML = `
+                <img src="${poster}" loading="lazy">
+                <div class="rating-badge">${(m.vote_average || 0).toFixed(1)}</div>
+             `;
+            return div;
+        }
+
+        // --- OTT LOGIC ---
+        let currentOTTId = null;
+        let currentOTTName = '';
+        let currentOTTPage = 1;
+        let isOTTLoading = false;
+
+        async function openOTTPage(name, providerId) {
+            currentOTTId = providerId;
+            currentOTTName = name;
+            currentOTTPage = 1;
+            document.getElementById('ott-title').innerText = name;
+            nav('ott-view');
+            loadOTTContent();
+        }
+
+        async function changeOTTPage(direction) {
+            if (isOTTLoading) return;
+            if (direction === -1 && currentOTTPage > 1) {
+                // For simplified "Next/Prev" usually we replace content on Prev?
+                // But user wants infinite scroll style appending?
+                // If Prev, we probably should go back to page 1?
+                // Let's stick to "Next" = Load More (Append), "Prev" = maybe not needed for infinite scroll?
+                // User said "Pagination increments properly... Results append, not replace".
+                // Usually "Prev" button doesn't make sense for Append flow unless it resets.
+                // I will make "Next" button load more.
+                return;
+            } else if (direction === 1) {
+                currentOTTPage++;
+                loadOTTContent(true); // true = append
+            }
+        }
+
+        async function loadOTTContent(append = false) {
+            const grid = document.getElementById('ott-content-grid');
+            const pageNum = document.getElementById('ott-page-num');
+            if (pageNum) pageNum.innerText = `Page ${currentOTTPage}`;
+
+            if (!append) {
+                grid.innerHTML = '<div class="loader-spinner"></div>';
+            } else {
+                // Append a small loader at bottom?
+                const loader = document.createElement('div');
+                loader.className = 'loader-spinner-small';
+                loader.id = 'ott-append-loader';
+                grid.appendChild(loader);
+            }
+
+            isOTTLoading = true;
+
+            try {
+                // Fetch Movies and TV for this provider
+                const region = 'IN';
+
+                const [movies, tv] = await Promise.all([
+                    api(`/discover/movie?with_watch_providers=${currentOTTId}&watch_region=${region}&sort_by=popularity.desc&page=${currentOTTPage}`),
+                    api(`/discover/tv?with_watch_providers=${currentOTTId}&watch_region=${region}&sort_by=popularity.desc&page=${currentOTTPage}`)
+                ]);
+
+                // Remove loaders
+                if (!append) grid.innerHTML = '';
+                const appendLoader = document.getElementById('ott-append-loader');
+                if (appendLoader) appendLoader.remove();
+
+                // Interleave results
+                const combined = [];
+                const maxLen = Math.max(movies.results.length, tv.results.length);
+                for (let i = 0; i < maxLen; i++) {
+                    if (movies.results[i]) combined.push({ ...movies.results[i], media_type: 'movie' });
+                    if (tv.results[i]) combined.push({ ...tv.results[i], media_type: 'tv' });
+                }
+
+                if (combined.length === 0) {
+                    if (!append) grid.innerHTML = '<div style="grid-column:1/-1; text-align:center; padding:40px; color:#666;">No results found.</div>';
+                    return;
+                }
+
+                combined.forEach((item, index) => {
+                    const card = createCard(item);
+                    if (!append) card.style.animationDelay = `${index * 0.05}s`;
+                    grid.appendChild(card);
+                });
+
+            } catch (e) {
+                console.error('OTT Load Error', e);
+                if (!append) grid.innerHTML = '<div style="color:red">Failed to load content</div>';
+            } finally {
+                isOTTLoading = false;
+            }
+        }
+
+        // --- AI LOGIC (FLOATING PANEL) ---
+        const AI_KEY = 'AIzaSyBZ_cso_sAB45BHLmCWEX2GVEsOV9RyO0M';
+        const AI_URL = `https://generativelanguage.googleapis.com/v1/models/gemini-pro:generateContent?key=${AI_KEY}`;
+
+        let aiHistory = [{ role: "user", parts: [{ text: "You are CiniMate AI. Helper." }] }];
+
+        function toggleAiView() {
+            const panel = document.getElementById('ai-floating-panel');
+            panel.classList.toggle('active');
+            if (panel.classList.contains('active')) {
+                setTimeout(() => document.getElementById('ai-input').focus(), 300);
+            }
+        }
+
+        function fillAiPrompt(text) {
+            const input = document.getElementById('ai-input');
+            input.value = text;
+            sendAiMessage();
+        }
+
+        // Listener for Enter
+        document.getElementById('ai-input')?.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') sendAiMessage();
+        });
+
+        // Ensure Send Button Works
+        async function sendAiMessage() {
+            const inputEl = document.getElementById('ai-input');
+            const txt = inputEl.value.trim();
+            if (!txt) return;
+
+            renderAiMessage(txt, true);
+            inputEl.value = '';
+
+            aiHistory.push({ role: "user", parts: [{ text: txt }] });
+
+            // Thinking Indicator
+            const typingId = 'ai-typing-' + Date.now();
+            const list = document.getElementById('ai-chat-list');
+            const typingDiv = document.createElement('div');
+            typingDiv.className = 'ai-message ai-msg-bot';
+            typingDiv.id = typingId;
+            typingDiv.innerHTML = '<i data-lucide="loader-2" class="spin-slow"></i> Thinking...';
+            list.appendChild(typingDiv);
+            lucide.createIcons();
+            list.scrollTop = list.scrollHeight;
+
+            try {
+                const apiHistory = aiHistory.filter(h => h.role === 'user' || h.role === 'model');
+
+                const payload = {
+                    contents: apiHistory,
+                    generationConfig: {
+                        temperature: 0.7,
+                        maxOutputTokens: 250,
+                    }
+                };
+
+                const res = await fetch(AI_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                const data = await res.json();
+                const reply = data.candidates?.[0]?.content?.parts?.[0]?.text || "I couldn't generate a response. Please try again.";
+
+                const tBubble = document.getElementById(typingId);
+                if (tBubble) tBubble.remove();
+
+                aiHistory.push({ role: "model", parts: [{ text: reply }] });
+                renderAiMessage(reply, false);
+
+            } catch (e) {
+                console.error(e);
+                const tBubble = document.getElementById(typingId);
+                if (tBubble) tBubble.remove();
+                renderAiMessage("Connection error. Please check internet.", false);
+            }
+        }
+
+        function renderAiMessage(text, isUser) {
+            const list = document.getElementById('ai-chat-list');
+            const div = document.createElement('div');
+            div.className = `ai-message ${isUser ? 'ai-msg-user' : 'ai-msg-bot'}`;
+            // Enhanced Markdown
+            let formatted = text
+                .replace(/\*\*(.*?)\*\*/g, '<b>$1</b>')
+                .replace(/\*(.*?)\*/g, '<i>$1</i>')
+                .replace(/^- (.*)/gm, '• $1');
+
+            div.innerHTML = formatted;
+            list.appendChild(div);
+            list.scrollTo({ top: list.scrollHeight, behavior: 'smooth' });
+        }
+
+        // --- DYNAMIC FEATURES & DATA LOADING ---
+        const GENRES_LIST = [
+            { id: 28, name: 'Action' }, { id: 35, name: 'Comedy' }, { id: 27, name: 'Horror' },
+            { id: 10749, name: 'Romance' }, { id: 878, name: 'Sci-Fi' }, { id: 53, name: 'Thriller' },
+            { id: 80, name: 'Crime' }, { id: 18, name: 'Drama' }, { id: 10751, name: 'Family' },
+            { id: 14, name: 'Fantasy' }, { id: 9648, name: 'Mystery' }, { id: 12, name: 'Adventure' },
+            { id: 36, name: 'History' }, { id: 16, name: 'Animation' }
+        ];
+
+        const OTT_PROVIDERS = [
+            { id: 8, name: 'Netflix', logo: 'https://upload.wikimedia.org/wikipedia/commons/7/7a/Logonetflix.png' },
+            { id: 119, name: 'Prime Video', logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/11/Amazon_Prime_Video_logo.svg/2560px-Amazon_Prime_Video_logo.svg.png', invert: true },
+            { id: 337, name: 'Disney+ Hotstar', logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Disney%2B_logo.svg/2560px-Disney%2B_logo.svg.png' },
+            { id: 350, name: 'Apple TV+', logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/28/Apple_TV_Plus_Logo.svg/2560px-Apple_TV_Plus_Logo.svg.png' },
+            { id: 15, name: 'Hulu', logo: 'https://upload.wikimedia.org/wikipedia/commons/e/e4/Hulu_Logo.svg' },
+            { id: 1899, name: 'Max', logo: 'https://upload.wikimedia.org/wikipedia/commons/c/ce/Max_logo.svg' },
+            { id: 237, name: 'Sony LIV', logo: 'https://images.slivcdn.com/UI_icons/sonyliv_new_revised_header_logo.png?h=40&w=40&t=c_fill&q=low&fr=webp' },
+            { id: 232, name: 'Zee5', logo: 'https://upload.wikimedia.org/wikipedia/commons/5/5a/Zee5-official-logo.jpeg' },
+            { id: 531, name: 'Paramount+', logo: 'https://upload.wikimedia.org/wikipedia/commons/a/a5/Paramount_Plus.svg' },
+            { id: 11, name: 'MUBI', logo: 'https://upload.wikimedia.org/wikipedia/commons/2/2e/Mubi_Logo.png' }
+        ];
+
+        async function initNewFeatures() {
+            // Setup Prompt
+            const AI_SYSTEM_PROMPT_EXPERT = `You are CiniMate AI. Recommend movies/series with Title available on OTT. Be brief.`;
+            aiHistory = [
+                { role: "user", parts: [{ text: AI_SYSTEM_PROMPT_EXPERT }] },
+                { role: "model", parts: [{ text: "Ready." }] }
+            ];
+
+            await renderGenresDynamic();
+            await renderOTTDynamic();
+            await fetchAndRenderUpcoming();
+            setupScrollButtons();
+        }
+
+        // --- UPCOMING LOGIC (FIXED) ---
+        async function fetchAndRenderUpcoming() {
+            try {
+                const today = new Date().toISOString().split('T')[0];
+                const res = await api(`/discover/movie?primary_release_date.gte=${today}&sort_by=popularity.desc&page=1`);
+
+                if (res.results && res.results.length > 0) {
+                    renderRow(res.results.slice(0, 15), 'row-upcoming', 'movie');
+                } else {
+                    // Fallback if date filter returns nothing (sometimes usage rights issue)
+                    const res2 = await api('/movie/upcoming');
+                    renderRow(res2.results.slice(0, 15), 'row-upcoming', 'movie');
+                }
+            } catch (e) {
+                console.warn('Upcoming fetch failed', e);
+            }
+        }
+
+        // --- DYNAMIC SECTIONS ---
+        async function renderGenresDynamic() {
+            const row = document.getElementById('genre-grid-dynamic');
+            if (!row) return;
+            row.innerHTML = '';
+
+            for (const g of GENRES_LIST) {
+                const card = document.createElement('div');
+                card.className = 'genre-card-cinematic';
+                card.onclick = () => openGenrePage(g.id, g.name);
+                card.innerHTML = `<div class="overlay"><span>${g.name}</span></div>`;
+                row.appendChild(card);
+
+                // Fetch Backdrop
+                api(`/discover/movie?with_genres=${g.id}&sort_by=popularity.desc&page=1`).then(res => {
+                    if (res.results && res.results[0]) {
+                        const img = document.createElement('img');
+                        const path = res.results[0].backdrop_path || res.results[0].poster_path;
+                        img.src = IMG_BASE + path;
+                        img.loading = 'lazy';
+                        card.insertBefore(img, card.firstChild);
+                    }
+                });
+            }
+        }
+
+        async function renderOTTDynamic() {
+            const row = document.getElementById('ott-row-dynamic');
+            if (!row) return;
+            row.innerHTML = '';
+
+            for (const ott of OTT_PROVIDERS) {
+                const card = document.createElement('div');
+                card.className = 'ott-card-large ott-glow-' + ott.name.split(' ')[0].toLowerCase();
+                card.onclick = () => openOTTPage(ott.name, ott.id);
+
+                const logoDiv = document.createElement('div');
+                logoDiv.className = 'ott-logo-overlay';
+                const img = document.createElement('img');
+                img.src = ott.logo;
+                img.className = 'ott-logo-img';
+                img.loading = 'lazy';
+                if (ott.invert) img.style.filter = 'invert(1) drop-shadow(0 4px 6px black)';
+                logoDiv.appendChild(img);
+
+                const bg = document.createElement('div');
+                bg.className = 'ott-bg-collage';
+                card.appendChild(bg);
+                card.appendChild(logoDiv);
+                row.appendChild(card);
+
+                api(`/discover/movie?with_watch_providers=${ott.id}&watch_region=IN&sort_by=popularity.desc`).then(res => {
+                    if (res.results && res.results[0]) {
+                        bg.style.backgroundImage = `url(${IMG_BASE + (res.results[0].backdrop_path || res.results[0].poster_path)})`;
+                    }
+                });
+            }
+        }
+
+        function changeGenrePage(dir) {
+            if (dir === -1 && currentGenrePage > 1) {
+                currentGenrePage--;
+                loadGenreContent();
+            } else if (dir === 1) {
+                currentGenrePage++;
+                loadGenreContent();
+            }
+        }
+
+        async function openGenrePage(id, name) {
+            currentGenreId = id;
+            currentGenreName = name;
+            currentGenrePage = 1;
+            document.getElementById('genre-title').innerText = name;
+            nav('genre-view');
+            loadGenreContent();
+        }
+
+        async function loadGenreContent() {
+            const grid = document.getElementById('genre-grid');
+            document.getElementById('page-num').innerText = `Page ${currentGenrePage}`;
+            grid.innerHTML = '<div class="loader-spinner"></div>';
+            try {
+                const res = await api(`/discover/movie?with_genres=${currentGenreId}&sort_by=popularity.desc&page=${currentGenrePage}`);
+                grid.innerHTML = '';
+                res.results.forEach((m, i) => {
+                    const card = createCard(m);
+                    card.style.animationDelay = (i * 0.05) + 's';
+                    grid.appendChild(card);
+                });
+            } catch (e) {
+                grid.innerHTML = '<div style="color:red">Failed to load</div>';
+            }
+        }
+
+        // --- OTT CONTENT PAGE LOGIC (FIXED) ---
+        async function openOTTPage(name, providerId) {
+            currentOTTId = providerId;
+            currentOTTName = name;
+            currentOTTPage = 1;
+            document.getElementById('ott-title').innerText = name;
+            nav('ott-view');
+            loadOTTContent();
+        }
+
+        async function changeOTTPage(direction) {
+            if (isOTTLoading) return;
+            if (direction === -1) return; // No prev logic for now
+            if (direction === 1) {
+                currentOTTPage++;
+                loadOTTContent(true);
+            }
+        }
+
+        async function loadOTTContent(append = false) {
+            const grid = document.getElementById('ott-content-grid');
+            const pageNum = document.getElementById('ott-page-num');
+            if (pageNum) pageNum.innerText = `Content loaded: ${currentOTTPage * 20}`; // Dynamic count
+
+            if (!append) {
+                grid.innerHTML = '<div class="loader-spinner"></div>';
+            } else {
+                const loader = document.createElement('div');
+                loader.className = 'loader-spinner-small';
+                loader.id = 'ott-append-loader';
+                grid.appendChild(loader);
+            }
+
+            isOTTLoading = true;
+            try {
+                const region = 'IN';
+                // Fetch separate to allow partial success
+                let movies = { results: [] };
+                let tv = { results: [] };
+
+                try { movies = await api(`/discover/movie?with_watch_providers=${currentOTTId}&watch_region=${region}&sort_by=popularity.desc&page=${currentOTTPage}`); } catch (e) { }
+                try { tv = await api(`/discover/tv?with_watch_providers=${currentOTTId}&watch_region=${region}&sort_by=popularity.desc&page=${currentOTTPage}`); } catch (e) { }
+
+                if (!append) grid.innerHTML = '';
+                const appendLoader = document.getElementById('ott-append-loader');
+                if (appendLoader) appendLoader.remove();
+
+                const combined = [];
+                const maxLen = Math.max(movies.results.length, tv.results.length);
+                for (let i = 0; i < maxLen; i++) {
+                    if (movies.results[i]) combined.push({ ...movies.results[i], media_type: 'movie' });
+                    if (tv.results[i]) combined.push({ ...tv.results[i], media_type: 'tv' });
+                }
+
+                if (combined.length === 0 && !append) {
+                    grid.innerHTML = '<div style="grid-column:1/-1; text-align:center;color:#666">No results available.</div>';
+                    return;
+                }
+
+                combined.forEach((item, index) => {
+                    const card = createCard(item);
+                    grid.appendChild(card);
+                });
+
+            } catch (e) {
+                console.error(e);
+                if (!append) grid.innerHTML = '<div style="color:red">Failed to load.</div>';
+            } finally {
+                isOTTLoading = false;
+            }
+        }
+
+        // --- SCROLL BUTTONS ---
+        function setupScrollButtons() {
+            // Find all horizontal scroll rows
+            const rows = document.querySelectorAll('.scroll-row, .genre-scroll-row, .ott-scroll-row');
+            rows.forEach(row => {
+                // If already has buttons, skip (check wrapper)
+                if (row.parentNode.classList.contains('scroll-wrapper')) return;
+
+                // Create wrapper
+                const wrapper = document.createElement('div');
+                wrapper.className = 'scroll-wrapper';
+                row.parentNode.insertBefore(wrapper, row);
+                wrapper.appendChild(row);
+
+                // Create Buttons
+                const btnLeft = document.createElement('button');
+                btnLeft.className = 'scroll-nav-btn left';
+                btnLeft.innerHTML = '<i data-lucide="chevron-left"></i>';
+                btnLeft.onclick = () => row.scrollBy({ left: -300, behavior: 'smooth' });
+
+                const btnRight = document.createElement('button');
+                btnRight.className = 'scroll-nav-btn right';
+                btnRight.innerHTML = '<i data-lucide="chevron-right"></i>';
+                btnRight.onclick = () => row.scrollBy({ left: 300, behavior: 'smooth' });
+
+                wrapper.appendChild(btnLeft);
+                wrapper.appendChild(btnRight);
+            });
+            lucide.createIcons();
+        }
+
+        // Trigger Init
+        setTimeout(initNewFeatures, 500);
+
+        console.log('🚀 CiniMate Phase 3.1 - Enhanced & Fixed!');
+    </script>
+
+
+</body>
+
+</html>
